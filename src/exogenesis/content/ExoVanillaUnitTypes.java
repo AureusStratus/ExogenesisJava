@@ -154,12 +154,12 @@ public class ExoVanillaUnitTypes {
             engineSize = 3;
             hitSize = 9f;
             engineColor = Pal.sapBulletBack;
-            lowAltitude = true;
+            lowAltitude = false;
             abilities.add(new SuppressionFieldAbility(){{
                 reload = 60f * 4f;
                 particles = 3;
                 particleSize = 2;
-                orbRadius = 3.3f;
+                orbRadius = 1.6f;
                 y = 6f;
             }});
             setEnginesMirror(
@@ -295,6 +295,7 @@ public class ExoVanillaUnitTypes {
                 parts.addAll(
                         new RegionPart("-bit") {{
                             mirror = false;
+                            color = Color.white.cpy().a(0);
                             progress = PartProgress.charge.curve(Interp.fastSlow);
                             y = 2;
                             moveY = 5;
@@ -308,7 +309,8 @@ public class ExoVanillaUnitTypes {
                                     }},
                                     new ShapePart(){{
                                         progress = PartProgress.charge.curve(Interp.circleOut);
-                                        color = Pal.techBlue.cpy().a(0.7f);
+                                        color = Pal.techBlue.cpy().a(0f);
+                                        colorTo = Pal.techBlue.cpy().a(0.7f);
                                         layer = Layer.effect;
                                         circle = true;
                                         radius = 0;
@@ -327,7 +329,7 @@ public class ExoVanillaUnitTypes {
                         }}
                 );
                 bullet = new ExoBasicBulletType(6f, 10) {{
-                    width = height = 2.3f;
+                    width = height = 3.3f;
                     addDamageMultiplier(
                             energy, 1f
                     );
@@ -335,7 +337,7 @@ public class ExoVanillaUnitTypes {
                     shrinkX = shrinkY = 0;
                     drag = 0.03f;
                     lifetime = 32f;
-                    trailWidth = 1.2f;
+                    trailWidth = 1.8f;
                     trailLength = 5;
                     splashDamageRadius = 20;
                     splashDamage = 5;
@@ -360,11 +362,11 @@ public class ExoVanillaUnitTypes {
             health = 250;
             buildBeamOffset = 9;
             drag = 0.05f;
-            speed = 3.55f;
+            speed = 3f;
             rotateSpeed = 19f;
             accel = 0.11f;
             itemCapacity = 100;
-            lowAltitude = true;
+            lowAltitude = false;
             flying = true;
             engineOffset = 7.75f;
             engineColor = Pal.heal;
@@ -377,7 +379,7 @@ public class ExoVanillaUnitTypes {
                     new UnitEngine(5f, 5f, 2.5f, -25f),
                     new UnitEngine(6f, -6f, 2.5f, 25f)
             );
-            abilities.add(new ForceFieldAbility(60f, 3.7f, 600f, 60f, 8, 0));
+            abilities.add(new ForceFieldAbility(20f, 3.7f, 600f, 60f, 8, 0));
             abilities.add(new RepairFieldAbility(0, 60f * 8, 80f, 2.5f));
             weapons.add(
                     new Weapon("trident") {{
@@ -396,7 +398,7 @@ public class ExoVanillaUnitTypes {
                         alternate = false;
                         mirror = true;
                         bullet = new ExoMissileBulletType() {{
-                            followAimSpeed = 2;
+                            followAimSpeed = 6;
                             sprite = "missile-large";
                             addDamageMultiplier(
                                     energy, 0.5f,
@@ -425,6 +427,7 @@ public class ExoVanillaUnitTypes {
                         shootSound = Sounds.shootLaser;
                         reload = 60f * 6f;
                         alternate = mirror = false;
+                        x = 0;
                         y = -5f;
                         bullet = new ExoBasicBulletType(){{
                             sprite = "large-bomb";
@@ -455,9 +458,9 @@ public class ExoVanillaUnitTypes {
 
                             despawnEffect = ExoFx.empyreanStarHitSmall;
                             hitEffect = new MultiEffect(
-                                    Fx.explosion,
+                                    Fx.flakExplosion,
                                     ExoFx.hitEmpColorSpark,
-                                    ExoFx.empyreanStarHitSmaller
+                                    ExoFx.empyreanStarHitMedium
                             );
                             keepVelocity = false;
                             spin = 2f;
