@@ -397,7 +397,7 @@ public class ExoBlocks{
             size = 3;
             health = 1000;
             armor = 6;
-            polyColor = Pal.sapBulletBack;
+            polyColor = Pal.sapBullet;
             polyRadius = 11f;
             polySides = 360;
             polyStroke = 1.2f;
@@ -429,12 +429,12 @@ public class ExoBlocks{
         }};
         tauPad = new UnitCargoLoader("tau-pad"){{
             requirements(Category.turret, with(Items.silicon, 200, Items.copper, 400, Items.titanium, 200));
-            unitType = UnitTypes.alpha;
+            unitType = ExoVanillaUnitTypes.tauMech;
             size = 3;
             health = 1000;
             armor = 6;
             polyColor = Pal.techBlue;
-            polyRadius = 15f;
+            polyRadius = 11f;
             polySides = 360;
             polyStroke = 1.2f;
             unitBuildTime = 60f * 4f;
@@ -447,12 +447,12 @@ public class ExoBlocks{
         }};
         tridentPad = new UnitCargoLoader("trident-pad"){{
             requirements(Category.turret, with(Items.silicon, 200, Items.copper, 400, Items.titanium, 200));
-            unitType = UnitTypes.alpha;
+            unitType = ExoVanillaUnitTypes.tridentShip;
             size = 3;
             health = 1000;
             armor = 6;
             polyColor = Pal.heal;
-            polyRadius = 15f;
+            polyRadius = 11f;
             polySides = 360;
             polyStroke = 1.2f;
             unitBuildTime = 60f * 4f;
@@ -470,7 +470,7 @@ public class ExoBlocks{
             size = 4;
             health = 2500;
             armor = 10;
-            polyColor = Pal.sapBulletBack;
+            polyColor = Pal.sapBullet;
             polyRadius = 15f;
             polySides = 360;
             polyStroke = 1.2f;
@@ -1763,17 +1763,6 @@ public class ExoBlocks{
                             mirror = false;
                             progress = PartProgress.recoil;
                             y = 4.25f;
-                            width = 5;
-                            randomEffectRot = 1;
-                            effectRot = 1;
-                            effect = ExoShootFx.shootHeliumFlame;
-                            effectChance = 0.3f;
-                        }},
-                        new EffectSpawnPart() {{
-                            useProgress = true;
-                            mirror = false;
-                            progress = PartProgress.recoil;
-                            y = 4.25f;
                             width = 8;
                             randomEffectRot = 15;
                             effectRot = 1;
@@ -1800,7 +1789,7 @@ public class ExoBlocks{
                             width = 5;
                             progress = PartProgress.recoil;
                             y = 4.25f;
-                            randomEffectRot = 24;
+                            randomEffectRot = 6;
                             effectRot = 1;
                             effect = ExoShootFx.sparkLargeHelium;
                             effectChance = 0.3f;
@@ -1812,7 +1801,7 @@ public class ExoBlocks{
                             progress = PartProgress.recoil;
                             y = 4.25f;
                             width = 8;
-                            randomEffectRot = 24;
+                            randomEffectRot = 7;
                             effectRot = 1;
                             effect = ExoShootFx.fusionTorchSpark;
                             effectChance = 0.4f;
