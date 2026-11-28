@@ -157,6 +157,8 @@ public class ExoVanillaUnitTypes {
             lowAltitude = true;
             abilities.add(new SuppressionFieldAbility(){{
                 reload = 60f * 4f;
+                particles = 3;
+                particleSize = 2;
                 orbRadius = 3.3f;
                 y = 6f;
             }});
@@ -284,45 +286,48 @@ public class ExoVanillaUnitTypes {
                 alternate = true;
                 ejectEffect = Fx.none;
                 shoot.firstShotDelay = 30;
-                shoot.shotDelay = 2;
-                shoot.shots = 3;
+                shoot.shotDelay = 3;
+                shoot.shots = 2;
                 inaccuracy = 1;
                 shootCone = 10f;
                 recoil = 2f;
-                shootSound = Sounds.shootScepter;
+                shootSound = Sounds.shootAvert;
                 parts.addAll(
                         new RegionPart("-bit") {{
                             mirror = false;
-                            progress = PartProgress.charge.curve(Interp.pow5Out);
+                            progress = PartProgress.charge.curve(Interp.fastSlow);
                             y = 2;
                             moveY = 5;
                             children.addAll(
                                     new RegionPart("-shine") {{
                                         mirror = false;
-                                        blending = Blending.additive;
-                                        color = Pal.techBlue;
-                                        progress = PartProgress.charge.curve(Interp.pow5Out);
+                                        layer = Layer.effect;
+                                        color = Color.white.cpy().a(0);
+                                        colorTo = Pal.techBlue;
+                                        progress = PartProgress.charge.curve(Interp.fastSlow);
                                     }},
                                     new ShapePart(){{
                                         progress = PartProgress.charge.curve(Interp.circleOut);
-                                        color = Pal.techBlue.cpy().a(0.5f);
+                                        color = Pal.techBlue.cpy().a(0.7f);
+                                        layer = Layer.effect;
                                         circle = true;
                                         radius = 0;
-                                        radiusTo = 5.5f;
+                                        radiusTo = 1.5f;
                                     }},
                                     new ShapePart(){{
                                         progress = PartProgress.charge.curve(Interp.circleOut);
                                         color = Pal.techBlue;
                                         colorTo = Color.white;
+                                        layer = Layer.effect;
                                         circle = true;
                                         radius = 0;
-                                        radiusTo = 3.5f;
+                                        radiusTo = 1f;
                                     }}
                             );
                         }}
                 );
                 bullet = new ExoBasicBulletType(6f, 10) {{
-                    width = height = 6f;
+                    width = height = 2.3f;
                     addDamageMultiplier(
                             energy, 1f
                     );
@@ -330,17 +335,16 @@ public class ExoVanillaUnitTypes {
                     shrinkX = shrinkY = 0;
                     drag = 0.03f;
                     lifetime = 32f;
-                    trailWidth = 2f;
+                    trailWidth = 1.2f;
                     trailLength = 5;
                     splashDamageRadius = 20;
                     splashDamage = 5;
                     collidesTeam = true;
                     healPercent = 3.5f;
-                    hitEffect = despawnEffect = new MultiEffect(Fx.circleColorSpark, ExoFx.squareHitsmall);
+                    hitEffect = despawnEffect = new MultiEffect(Fx.circleColorSpark, ExoFx.squarePulse);
                     shootEffect = new MultiEffect(
                             ExoFx.squarePulse,
-                            ExoFx.randLifeSparkConeFew,
-                            Fx.shootBigColor
+                            Fx.shootSmallColor
                     );
                     lightning = 3;
                     lightningLength = 6;
@@ -378,13 +382,14 @@ public class ExoVanillaUnitTypes {
             weapons.add(
                     new Weapon("trident") {{
                         top = false;
-                        y = 4.25f;
+                        y = -4.25f;
                         x = 8.5f;
                         reload = 48f;
                         xRand = 3f;
-                        baseRotation = 135;
+                        shootCone = 360;
+                        baseRotation = -135;
                         ejectEffect = Fx.none;
-                        shoot.shotDelay = 3;
+                        shoot.shotDelay = 4;
                         shoot.shots = 4;
                         recoil = 0f;
                         shootSound = Sounds.shootCleroi;
@@ -399,14 +404,14 @@ public class ExoVanillaUnitTypes {
                             );
                             speed = 5;
                             damage = 5;
-                            lifetime = 30f;
+                            lifetime = 50f;
                             height = 7;
                             width = 4;
                             keepVelocity = false;
                             status = StatusEffects.sapped;
                             statusDuration = 200;
                             hitEffect = despawnEffect = Fx.hitBulletColor;
-                            shootEffect = Fx.shootSmokeTitan;
+                            shootEffect = Fx.none;
                             frontColor = Color.white;
                             hitSound = Sounds.none;
                             trailLength = 6;
@@ -419,6 +424,7 @@ public class ExoVanillaUnitTypes {
                     new Weapon("trident"){{
                         shootSound = Sounds.shootLaser;
                         reload = 60f * 6f;
+                        alternate = mirror = false;
                         y = -5f;
                         bullet = new ExoBasicBulletType(){{
                             sprite = "large-bomb";
@@ -426,11 +432,11 @@ public class ExoVanillaUnitTypes {
                                     energy, 0.5f,
                                     explosive, 0.5f
                             );
-                            width = height = 16.0f;
+                            width = height = 26.0f;
                             maxRange = 30f;
                             ignoreRotation = true;
 
-                            backColor = Pal.heal;
+                            backColor = hitColor = Pal.heal;
                             frontColor = Color.white;
                             mixColorTo = Color.white;
                             status = StatusEffects.slow;
