@@ -1743,7 +1743,7 @@ public class ExoBlocks{
                             effectRot = 1;
                             effect = new ParticleEffect(){{
                                 particles = 2;
-                                length = 30;
+                                length = 130;
                                 lifetime = 36;
                                 sizeFrom = 5f;
                                 sizeTo = 1.3f;
@@ -1768,10 +1768,10 @@ public class ExoBlocks{
                             effectRot = 1;
                             effect = new ParticleEffect(){{
                                 particles = 2;
-                                length = 30;
+                                length = 160;
                                 lifetime = 36;
                                 sizeFrom = 5f;
-                                sizeTo = 1.3f;
+                                sizeTo = 0.3f;
                                 cone = 4;
                                 offset = -120;
                                 useRotation = true;
@@ -1827,8 +1827,10 @@ public class ExoBlocks{
                                 useRotation = true;
                                 interp = Interp.pow4Out;
                                 sizeInterp = Interp.pow10In;
-                                colorFrom = Color.valueOf("afb5bb").cpy().a(0.6f);
-                                colorTo = Color.valueOf("767676").cpy().a(0);
+                                colorFrom = Color.valueOf("91b3ff");
+                                colorTo = Color.valueOf("ff8d42").cpy().a(0.4f);
+//                                colorFrom = Color.valueOf("afb5bb").cpy().a(0.6f);
+//                                colorTo = Color.valueOf("767676").cpy().a(0);
                                 layer = 100.3F;
                             }};
                             effectChance = 0.3f;
@@ -2012,9 +2014,9 @@ public class ExoBlocks{
                         oscMag = 0.06f;
                         buildingDamageMultiplier = 0.3f;
                         intervalBullets = 3;
-                        intervalRandomSpread = 60;
+                        intervalRandomSpread = 30;
                         bulletInterval = 3;
-                        intervalBullet = new FireBulletType(8.5f,10) {{
+                        intervalBullet = new FireBulletType(10.5f,10) {{
                             lifetime = 50;
                             velocityRnd = 0.7f;
                             incendChance = incendSpread = incendAmount = 0;
@@ -2069,11 +2071,11 @@ public class ExoBlocks{
                         pierceCap = 4;
                         pierceArmor = true;
                         buildingDamageMultiplier = 0.3f;
-                        intervalBullets = 2;
-                        intervalRandomSpread = 50;
+                        intervalBullets = 1;
+                        intervalRandomSpread = 20;
                         bulletInterval = 2;
-                        intervalBullet = new FireBulletType(10.5f,15) {{
-                            lifetime = 45;
+                        intervalBullet = new FireBulletType(13.5f,15) {{
+                            lifetime = 32;
                             pierceCap = 2;
                             radius = 3;
                             incendChance = 0;
