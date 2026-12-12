@@ -1336,6 +1336,11 @@ public class ExoFx{
         stroke(e.fout() * 2f);
         Lines.circle(e.x, e.y, 2f + e.finpow() * 7f);
     }),
+    healPink = new Effect(11, e -> {
+        color(ExoPal.erekirPink);
+        stroke(e.fout() * 2f);
+        Lines.circle(e.x, e.y, 2f + e.finpow() * 7f);
+    }),
     squarePulse = new Effect(9, e -> {
         color(Color.white, e.color, e.fin());
         stroke(0.9f + e.fout());
