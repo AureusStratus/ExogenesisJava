@@ -58,7 +58,7 @@ public class ExoBlocks{
 
     kilotonForge, voltriumBlastFurnace,
 
-    glaivePad, omegaPad, javalinPad, deltaPad,
+    omegaPad, exudePad, glaivePad,  javalinPad, deltaPad,
 
     //blocks
     astral, starFleet, cosmos, armada, astrology, stellar, coldPlasmaThrower, sagittarius, nebula, halley, magnetar, neutronMortar, biltzar,
@@ -392,7 +392,7 @@ public class ExoBlocks{
         }};
 
         dartPad = new UnitCargoLoader("dart-pad"){{
-            requirements(Category.turret, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
+            requirements(Category.effect, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
             unitType = ExoVanillaUnitTypes.dartShip;
             size = 3;
             health = 1000;
@@ -410,7 +410,7 @@ public class ExoBlocks{
             researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
         }};
         alephPad = new UnitCargoLoader("aleph-pad"){{
-            requirements(Category.turret, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
+            requirements(Category.effect, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
             unitType = ExoVanillaUnitTypes.alephMech;
             size = 3;
             health = 1000;
@@ -428,7 +428,7 @@ public class ExoBlocks{
             researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
         }};
         tauPad = new UnitCargoLoader("tau-pad"){{
-            requirements(Category.turret, with(Items.silicon, 200, Items.copper, 400, Items.titanium, 200));
+            requirements(Category.effect, with(Items.silicon, 200, Items.copper, 400, Items.titanium, 200));
             unitType = ExoVanillaUnitTypes.tauMech;
             size = 3;
             health = 1000;
@@ -446,7 +446,7 @@ public class ExoBlocks{
             researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
         }};
         tridentPad = new UnitCargoLoader("trident-pad"){{
-            requirements(Category.turret, with(Items.silicon, 200, Items.copper, 400, Items.titanium, 200));
+            requirements(Category.effect, with(Items.silicon, 200, Items.copper, 400, Items.titanium, 200));
             unitType = ExoVanillaUnitTypes.tridentShip;
             size = 3;
             health = 1000;
@@ -464,8 +464,46 @@ public class ExoBlocks{
             researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
         }};
 
+
+        omegaPad = new UnitCargoLoader("omega-pad"){{
+            requirements(Category.effect, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
+            unitType = UnitTypes.evoke;
+            size = 7;
+            health = 2500;
+            armor = 10;
+            polyColor = Pal.meltdownHit;
+            polyRadius = 15f;
+            polySides = 360;
+            polyStroke = 1.2f;
+            unitBuildTime = 60f * 4f;
+            consumePower(8f / 60f);
+
+            //intentionally set absurdly high to make this block not overpowered
+
+            itemCapacity = 1;
+            researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
+        }};
+        exudePad = new UnitCargoLoader("exude-pad"){{
+            requirements(Category.effect, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
+            unitType = UnitTypes.evoke;
+            size = 7;
+            health = 2500;
+            armor = 10;
+            polyColor = Pal.meltdownHit;
+            polyRadius = 15f;
+            polySides = 360;
+            polyStroke = 1.2f;
+            unitBuildTime = 60f * 4f;
+            consumePower(8f / 60f);
+
+            //intentionally set absurdly high to make this block not overpowered
+
+            itemCapacity = 1;
+            researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
+        }};
+
         glaivePad = new UnitCargoLoader("glaive-pad"){{
-            requirements(Category.turret, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
+            requirements(Category.effect, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
             unitType = UnitTypes.evoke;
             size = 4;
             health = 2500;
@@ -482,26 +520,8 @@ public class ExoBlocks{
             itemCapacity = 1;
             researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
         }};
-        omegaPad = new UnitCargoLoader("omega-pad"){{
-            requirements(Category.turret, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
-            unitType = UnitTypes.evoke;
-            size = 4;
-            health = 2500;
-            armor = 10;
-            polyColor = Pal.meltdownHit;
-            polyRadius = 15f;
-            polySides = 360;
-            polyStroke = 1.2f;
-            unitBuildTime = 60f * 4f;
-            consumePower(8f / 60f);
-
-            //intentionally set absurdly high to make this block not overpowered
-
-            itemCapacity = 1;
-            researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
-        }};
         javalinPad = new UnitCargoLoader("javalin-pad"){{
-            requirements(Category.turret, with(Items.silicon, 200, Items.beryllium, 400, Items.tungsten, 200));
+            requirements(Category.effect, with(Items.silicon, 200, Items.beryllium, 400, Items.tungsten, 200));
             unitType = UnitTypes.evoke;
             size = 4;
             health = 2500;
@@ -519,7 +539,7 @@ public class ExoBlocks{
             researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
         }};
         deltaPad = new UnitCargoLoader("delta-pad"){{
-            requirements(Category.turret, with(Items.silicon, 200, Items.copper, 400, Items.titanium, 200));
+            requirements(Category.effect, with(Items.silicon, 200, Items.copper, 400, Items.titanium, 200));
             unitType = UnitTypes.evoke;
             size = 4;
             health = 2500;

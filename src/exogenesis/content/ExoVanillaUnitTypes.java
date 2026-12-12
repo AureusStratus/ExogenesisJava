@@ -3,7 +3,9 @@ package exogenesis.content;
 import arc.graphics.Blending;
 import arc.graphics.Color;
 import arc.graphics.g2d.Draw;
+import arc.graphics.g2d.Fill;
 import arc.graphics.g2d.Lines;
+import arc.math.Angles;
 import arc.math.Interp;
 import arc.math.Mathf;
 import arc.math.geom.Rect;
@@ -18,6 +20,7 @@ import exogenesis.content.effects.ExoShootFx;
 import exogenesis.entities.part.EffectSpawnPart;
 import exogenesis.graphics.ExoPal;
 import exogenesis.type.abilities.AccumulateAccelerate;
+import exogenesis.type.abilities.ExoMoveLightningAbility;
 import exogenesis.type.abilities.TurretShield;
 import exogenesis.type.bullet.*;
 import exogenesis.type.bullet.vanilla.*;
@@ -76,7 +79,7 @@ public class ExoVanillaUnitTypes {
     // Swarm spiders
     cronus,
 
-    suppresserMech, directorShip, subsumeShip, legionMech,
+    legionMech, exudeShip, suppresserMech, directorShip, subsumeShip,
 
     prometheus, atlas, nemesis,
 
@@ -147,7 +150,7 @@ public class ExoVanillaUnitTypes {
             itemCapacity = 20;
             drag = 0.05f;
             speed = 2.8f;
-            rotateSpeed = 19f;
+            rotateSpeed = 14f;
             accel = 0.1f;
             health = 330;
             engineOffset = 6.0f;
@@ -295,8 +298,9 @@ public class ExoVanillaUnitTypes {
                 parts.addAll(
                         new RegionPart("-bit") {{
                             mirror = false;
-                            color = Color.white.cpy().a(0);
+                            colorTo = color = Color.white.cpy().a(0);
                             progress = PartProgress.charge.curve(Interp.fastSlow);
+                            xScl = yScl = 0;
                             y = 2;
                             moveY = 5;
                             children.addAll(
@@ -363,7 +367,7 @@ public class ExoVanillaUnitTypes {
             buildBeamOffset = 9;
             drag = 0.05f;
             speed = 3f;
-            rotateSpeed = 19f;
+            rotateSpeed = 11f;
             accel = 0.11f;
             itemCapacity = 100;
             lowAltitude = false;
@@ -405,6 +409,358 @@ public class ExoVanillaUnitTypes {
                                     explosive, 0.5f
                             );
                             speed = 5;
+                             drag = 0.001f;
+                            damage = 5;
+                            lifetime = 50f;
+                            height = 7;
+                            width = 4;
+                            keepVelocity = false;
+                            status = StatusEffects.sapped;
+                            statusDuration = 200;
+                            hitEffect = despawnEffect = Fx.hitBulletColor;
+                            shootEffect = Fx.none;
+                            frontColor = Color.white;
+                            hitSound = Sounds.none;
+                            trailLength = 6;
+                            trailWidth = 2.5f;
+                            hitColor = Pal.heal;
+                            trailWidth = 1.3f;
+                            backColor = healColor = trailColor = Pal.heal;
+                        }};
+                    }},
+                    new Weapon("trident"){{
+                        shootSound = Sounds.shootLaser;
+                        reload = 60f * 6f;
+                        alternate = mirror = false;
+                        x = 0;
+                        y = -5f;
+                        bullet = new ExoBasicBulletType(){{
+                            sprite = "large-bomb";
+                            addDamageMultiplier(
+                                    energy, 0.5f,
+                                    explosive, 0.5f
+                            );
+                            width = height = 26.0f;
+                            maxRange = 30f;
+                            ignoreRotation = true;
+
+                            backColor = hitColor = Pal.heal;
+                            frontColor = Color.white;
+                            mixColorTo = Color.white;
+                            status = StatusEffects.slow;
+                            statusDuration = 60f * 8;
+
+                            hitSound = Sounds.explosionDull;
+                            hitSoundVolume = 0.9f;
+
+                            shootCone = 180f;
+                            ejectEffect = Fx.none;
+                            hitShake = 2f;
+
+                            collidesAir = false;
+
+                            lifetime = 60f;
+
+                            despawnEffect = ExoFx.empyreanStarHitSmall;
+                            hitEffect = new MultiEffect(
+                                    Fx.flakExplosion,
+                                    ExoFx.hitEmpColorSpark,
+                                    ExoFx.empyreanStarHitMedium
+                            );
+                            keepVelocity = false;
+                            spin = 2f;
+
+                            shrinkX = shrinkY = 0.7f;
+
+                            speed = 0f;
+                            collides = false;
+
+                            healPercent = 5f;
+                            splashDamage = 220f;
+                            splashDamageRadius = 12f;
+                            damage = splashDamage * 0.7f;
+                        }};
+                    }});
+        }};
+
+        legionMech = new ErekirUnitType("legion") {{
+            constructor = MechUnit::create;
+            controller = u -> new CargoAI();
+            fogRadius = 20;
+            boostMultiplier = 2.3f;
+            buildSpeed = 1f;
+            canBoost = true;
+            armor = 20f;
+            mechLandShake = 2f;
+            engineSize = 4;
+            engineColor = Pal.meltdownHit;
+            engineOffset = 11;
+            riseSpeed = descentSpeed = 0.05f;
+            speed = 1f;
+            hitSize = 30f;
+            health = 2800f;
+            researchCostMultiplier = 0f;
+
+            weapons.add(new Weapon(name + "-weapon") {{
+                top = false;
+                shootY = 6.25f;
+                layerOffset = 0.0001f;
+                x = 16.5f;
+                y = 2.25f;
+                mirror = true;
+                rotate = true;
+                rotationLimit = 40;
+                alternate = false;
+                ejectEffect = Fx.none;
+                shootCone = 20f;
+                cooldownTime = 200;
+                recoilTime = 10;
+                shootY = 20;
+                recoil = 0f;
+                continuous = true;
+                alwaysContinuous = true;
+                initialShootSound = Sounds.shootSublimate;
+                shootSound = Sounds.shootAvert;
+                shootSound = Sounds.none;
+                parts.addAll(
+                        new EffectSpawnPart() {{
+                            useProgress = true;
+                            parentizeEffects = true;
+                            y = 20f;
+                            effect = ExoShootFx.legionTorch;
+                            progress = PartProgress.recoil;
+                            randomEffectRot = 10;
+                            effectChance = 0.6f;
+                        }},
+                        new RegionPart("-glow") {{
+                            blending = Blending.additive;
+                            outline = mirror = false;
+                            heatColor = Color.red;
+                            moves.add(new PartMove(PartProgress.recoil, 0f, 0f, 0f));
+                        }}
+                );
+                bullet = new ExoContinuousFlameBulletType(){{
+                    damage = 30f;
+                    length = 120;
+                    addDamageMultiplier(
+                            thermal, 1f
+                    );
+                    drawFlare = true;
+                    flareColor = Color.valueOf("feb380");
+                    hitColor = Color.valueOf("feb380");
+                    shootEffect = Fx.none;
+                    hitEffect = Fx.hitFlameBeam;
+                    flareLength = 20;
+                    flareWidth = 5;
+                    width = 5.7f;
+                    oscScl = 1.2f;
+                    oscMag = 0.05f;
+                    knockback = 1f;
+                    pierceCap = 3;
+                    pierceArmor = true;
+                    buildingDamageMultiplier = 0.3f;
+                    lengthWidthPans = new float[]{
+                            1.12f, 1.3f, 0.32f,
+                            1f, 1f, 0.3f,
+                            0.8f, 0.9f, 0.2f,
+                            0.5f, 0.8f, 0.15f,
+                            0.25f, 0.7f, 0.1f
+                    };
+                    colors = new Color[]{
+                            Pal.techBlue,
+                            Color.valueOf("ffd37f"),
+                            Color.valueOf("feb380"),
+                            Color.valueOf("e8615f").cpy().a(0.5f)
+                    };
+                }};
+            }});
+        }};
+        suppresserMech = new ErekirUnitType("supressor") {{
+            constructor = MechUnit::create;
+            controller = u -> new CargoAI();
+            boostMultiplier = 3f;
+            buildSpeed = 1.2f;
+            fogRadius = 25;
+            canBoost = true;
+            armor = 10f;
+            mechLandShake = 2f;
+            itemCapacity = 10;
+            engineSize = 2.3f;
+            engineColor = Pal.surge;
+            engineOffset = 5;
+            riseSpeed = descentSpeed = 0.05f;
+            speed = 1.32f;
+            hitSize = 28f;
+            health = 1000f;
+            researchCostMultiplier = 0f;
+            weapons.add(new Weapon("EMP") {{
+                top = false;
+                autoTarget = true;
+                controllable = false;
+                range = 200;
+                reload = 200;
+                x = 0f;
+                mirror = false;
+                ignoreRotation = true;
+                ejectEffect = Fx.none;
+                shootCone = 360f;
+                parts.addAll(
+                        new ShapePart(){{
+                            progress = PartProgress.reload.curve(Interp.linear);
+                            color = colorTo = ExoPal.erekirYellow;
+                            layer = Layer.effect;
+                            y = 9;
+                            circle = true;
+                            radius = 0;
+                            radiusTo = 2f;
+                        }},
+                        new ShapePart(){{
+                            progress = PartProgress.reload.curve(Interp.linear);
+                            color = colorTo = Color.white;
+                            layer = Layer.effect;
+                            y = 9;
+                            circle = true;
+                            radius = 0;
+                            radiusTo = 1f;
+                        }}
+                );
+                shootSound = Sounds.acceleratorLightning2;
+
+                bullet = new ExoEmpBulletType(){{
+                    float rad = 200f;
+                    addDamageMultiplier(
+                            energy, 1f
+                    );
+                    lightning = 10;
+                    lightningLength = 100;
+                    lightningColor = ExoPal.erekirYellow;
+                    lightningDamage = 10;
+                    instantDisappear = true;
+                    lightOpacity = 0.7f;
+                    unitDamageScl = 0.8f;
+                    timeIncrease = 3f;
+                    timeDuration = 60f * 20f;
+                    powerDamageScl = 2f;
+                    damage = 20;
+                    hitColor = lightColor = ExoPal.erekirYellow;
+                    lightRadius = 70f;
+                    clipSize = 250f;
+                    smokeEffect = Fx.none;
+                    width = height = 0f;
+                    speed = 0f;
+                    splashDamage = 30f;
+                    splashDamageRadius = rad;
+                    status = StatusEffects.electrified;
+                    shootEffect = new Effect(50f, 100f, e -> {
+                        e.scaled(13f, b -> {
+                            color(ExoPal.erekirYellow, b.fout());
+                            Fill.circle(e.x, e.y, rad);
+                        });
+
+                        color(ExoPal.erekirYellow);
+                        stroke(e.fout() * 3f);
+                        Lines.circle(e.x, e.y, rad);
+
+                        int points = 10;
+                        float offset = Mathf.randomSeed(e.id, 360f);
+                        for(int i = 0; i < points; i++){
+                            float angle = i* 360f / points + offset;
+                            //for(int s : Mathf.zeroOne){
+                            Drawf.tri(e.x + Angles.trnsx(angle, rad), e.y + Angles.trnsy(angle, rad), 3f, 30f * e.fout(), angle/* + s*180f*/);
+                            //}
+                        }
+                        Drawf.light(e.x, e.y, rad * 1.6f, ExoPal.erekirYellow, e.fout());
+                    });
+                }};
+            }});
+
+            weapons.add(new Weapon(name + "-weapon") {{
+                top = false;
+                layerOffset = -0.0001f;
+                shootY = 9.0f;
+                reload = 44f;
+                x = 9.75f;
+                mirror = true;
+                alternate = true;
+                ejectEffect = Fx.none;
+                shootCone = 40f;
+
+                recoil = 2f;
+                shootSound = Sounds.shootPulsar;
+
+                bullet = new ChainLightningBulletType() {{
+                    lightningColor = hitColor = ExoPal.erekirYellow;
+                    range = 120;
+                    width = 8;
+                    shootEffect = new MultiEffect(Fx.colorSparkBig, Fx.shootBigColor);
+                    hitEffect = Fx.hitBulletColor;
+                    arc = 0.06f;
+                    targetRange = 20;
+                    damage = 73;
+                    distanceDamageFalloff = 4;
+                    chainLightning = 4;
+                    segmentLength = 4;
+                }};
+            }});
+        }};
+        directorShip = new ErekirUnitType("director"){{
+            controller = u -> new CargoAI();
+            mineTier = 2;
+            mineSpeed = 7.3f;
+            health = 850;
+            buildBeamOffset = 7;
+            buildSpeed = 1.25f;
+            mineSpeed = 7.1f;
+            mineTier = 3;
+            drag = 0.02f;
+            speed = 9f;
+            rotateSpeed = 3f;
+            accel = 0.04f;
+            itemCapacity = 100;
+            lowAltitude = false;
+            faceTarget = true;
+            mineWalls = true;
+            mineFloor = false;
+            mineHardnessScaling = false;
+            flying = true;
+            engineOffset = 7.75f;
+            engineColor = Pal.techBlue;
+            trailLength = 7;
+            hitSize = 16.05f;
+            engineSize = 3.4f;
+
+            setEnginesMirror(
+                    new UnitEngine(10.25f, 4.25f, 2.5f, -25f),
+                    new UnitEngine(11.25f, -5f, 2.5f, 25f)
+            );
+            abilities.add(new ExoMoveLightningAbility() {{
+                damage = 3;
+            }});
+            weapons.add(
+                    new Weapon("trident") {{
+                        top = false;
+                        y = -4.25f;
+                        x = 8.5f;
+                        reload = 48f;
+                        xRand = 3f;
+                        shootCone = 360;
+                        baseRotation = -135;
+                        ejectEffect = Fx.none;
+                        shoot.shotDelay = 4;
+                        shoot.shots = 4;
+                        recoil = 0f;
+                        shootSound = Sounds.shootCleroi;
+                        alternate = false;
+                        mirror = true;
+                        bullet = new ExoMissileBulletType() {{
+                            followAimSpeed = 6;
+                            sprite = "missile-large";
+                            addDamageMultiplier(
+                                    energy, 0.5f,
+                                    explosive, 0.5f
+                            );
+                            speed = 5;
+                            drag = 0.001f;
                             damage = 5;
                             lifetime = 50f;
                             height = 7;
@@ -5010,7 +5366,6 @@ public class ExoVanillaUnitTypes {
             drawShields = false;
             lowAltitude = true;
             buildBeamOffset = 43;
-            ammoCapacity = 1;
 
             abilities.add(new ForceFieldAbility(140f, 4f, 7000f, 60f * 8, 8, 0f), new RepairFieldAbility(130f, 60f * 2, 140f));
         }};

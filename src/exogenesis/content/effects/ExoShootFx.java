@@ -194,6 +194,19 @@ public class ExoShootFx {
                     });
                 }
             }),
+            legionTorch = new Effect(34f, e -> {
+                color(Color.valueOf("91b3ff"), Color.valueOf("feb380"), e.fin());
+                stroke(e.fout() * 1.5f + 0.5f);
+
+                rand.setSeed(e.id);
+                for(int i = 0; i < 5; i++){
+                    float ang = e.rotation + rand.range(2f), len = rand.random(100f * e.finpow());
+                    e.scaled(e.lifetime * rand.random(0.5f, 1f), p -> {
+                        v.trns(ang, len);
+                        lineAngle(e.x + v.x, e.y + v.y, ang, p.fout(circleOut) * 10f + 0.5f);
+                    });
+                }
+            }),
                     shootOzoneFlame = new Effect(7f, 80f, e -> {
                         color(Color.white, Color.valueOf("5cb1ff"), Color.valueOf("b876ff"), e.fin());
 

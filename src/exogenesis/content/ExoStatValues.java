@@ -13,7 +13,6 @@ import arc.struct.Seq;
 import arc.util.Scaling;
 import arc.util.Strings;
 import exogenesis.type.DamageType;
-import exogenesis.type.bullet.DualBulletType;
 import exogenesis.type.bullet.TypedBulletType;
 import mindustry.content.StatusEffects;
 import mindustry.ctype.UnlockableContent;
