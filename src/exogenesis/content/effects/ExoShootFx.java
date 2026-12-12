@@ -201,7 +201,7 @@ public class ExoShootFx {
                 rand.setSeed(e.id);
                 for(int i = 0; i < 5; i++){
                     float ang = e.rotation + rand.range(2f), len = rand.random(130f * e.finpow());
-                    e.scaled(e.lifetime * rand.random(0.5f, 1f), p -> {
+                    e.scaled(e.lifetime * rand.random(0.2f, 1f), p -> {
                         v.trns(ang, len);
                         lineAngle(e.x + v.x, e.y + v.y, ang, p.fout(circleOut) * 10f + 0.5f);
                     });
