@@ -194,13 +194,13 @@ public class ExoShootFx {
                     });
                 }
             }),
-            legionTorch = new Effect(34f, e -> {
+            legionTorch = new Effect(16f, e -> {
                 color(Color.valueOf("91b3ff"), Color.valueOf("feb380"), e.fin());
                 stroke(e.fout() * 1.5f + 0.5f);
 
                 rand.setSeed(e.id);
                 for(int i = 0; i < 5; i++){
-                    float ang = e.rotation + rand.range(2f), len = rand.random(100f * e.finpow());
+                    float ang = e.rotation + rand.range(2f), len = rand.random(130f * e.finpow());
                     e.scaled(e.lifetime * rand.random(0.5f, 1f), p -> {
                         v.trns(ang, len);
                         lineAngle(e.x + v.x, e.y + v.y, ang, p.fout(circleOut) * 10f + 0.5f);

@@ -467,7 +467,7 @@ public class ExoBlocks{
 
         omegaPad = new UnitCargoLoader("omega-pad"){{
             requirements(Category.effect, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
-            unitType = UnitTypes.evoke;
+            unitType = ExoVanillaUnitTypes.legionMech;
             size = 7;
             health = 2500;
             armor = 10;
@@ -485,7 +485,7 @@ public class ExoBlocks{
         }};
         exudePad = new UnitCargoLoader("exude-pad"){{
             requirements(Category.effect, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
-            unitType = UnitTypes.evoke;
+            unitType = ExoVanillaUnitTypes.exudeShip;
             size = 7;
             health = 2500;
             armor = 10;
@@ -522,7 +522,7 @@ public class ExoBlocks{
         }};
         javalinPad = new UnitCargoLoader("javalin-pad"){{
             requirements(Category.effect, with(Items.silicon, 200, Items.beryllium, 400, Items.tungsten, 200));
-            unitType = UnitTypes.evoke;
+            unitType = ExoVanillaUnitTypes.directorShip;
             size = 4;
             health = 2500;
             armor = 10;
@@ -540,7 +540,7 @@ public class ExoBlocks{
         }};
         deltaPad = new UnitCargoLoader("delta-pad"){{
             requirements(Category.effect, with(Items.silicon, 200, Items.copper, 400, Items.titanium, 200));
-            unitType = UnitTypes.evoke;
+            unitType = ExoVanillaUnitTypes.suppresserMech;
             size = 4;
             health = 2500;
             armor = 10;
