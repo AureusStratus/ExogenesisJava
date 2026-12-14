@@ -292,7 +292,7 @@ public class ExoVanillaUnitTypes {
                 shoot.firstShotDelay = 30;
                 shoot.shotDelay = 3;
                 shoot.shots = 2;
-                inaccuracy = 1;
+                inaccuracy = 3;
                 shootCone = 10f;
                 recoil = 2f;
                 shootSound = Sounds.shootAvert;
@@ -319,7 +319,7 @@ public class ExoVanillaUnitTypes {
                                         layer = Layer.effect;
                                         circle = true;
                                         radius = 0;
-                                        radiusTo = 1.5f;
+                                        radiusTo = 3.5f;
                                     }},
                                     new ShapePart(){{
                                         progress = PartProgress.charge.curve(Interp.circleOut);
@@ -328,7 +328,7 @@ public class ExoVanillaUnitTypes {
                                         layer = Layer.effect;
                                         circle = true;
                                         radius = 0;
-                                        radiusTo = 1f;
+                                        radiusTo = 2f;
                                     }}
                             );
                         }}
@@ -348,7 +348,7 @@ public class ExoVanillaUnitTypes {
                     splashDamage = 5;
                     collidesTeam = true;
                     healPercent = 3.5f;
-                    hitEffect = despawnEffect = new MultiEffect(Fx.circleColorSpark, ExoFx.squarePulse);
+                    hitEffect = despawnEffect = new MultiEffect(Fx.circleColorSpark, Fx.hitBulletColor);
                     shootEffect = new MultiEffect(
                             ExoFx.squarePulse,
                             Fx.shootSmallColor
@@ -402,14 +402,14 @@ public class ExoVanillaUnitTypes {
                         shootSound = Sounds.shootLaser;
                         alternate = false;
                         mirror = true;
-                        bullet = new ExoBasicBulletType(){{
+                        bullet = new BasicBulletType(){{
                             sprite = "large-bomb";
                             speed = 2;
                             drag = 0.07f;
-                            addDamageMultiplier(
-                                    energy, 0.5f,
-                                    explosive, 0.5f
-                            );
+//                            addDamageMultiplier(
+//                                    energy, 0.5f,
+//                                    explosive, 0.5f
+//                            );
                             width = height = 26.0f;
                             maxRange = 30f;
                             ignoreRotation = true;
@@ -521,7 +521,7 @@ public class ExoVanillaUnitTypes {
                 );
                 bullet = new ExoContinuousLaserBulletType(){{
                     damage = 30f;
-                    length = 120;
+                    length = 180;
                     fadeTime = 35;
                     addDamageMultiplier(
                             thermal, 1f
@@ -533,7 +533,7 @@ public class ExoVanillaUnitTypes {
                     hitEffect = Fx.hitFlameBeam;
 //                    flareLength = 20;
 //                    flareWidth = 5;
-                    width = 5.7f;
+                    width = 7.7f;
                     oscScl = 1.2f;
                     oscMag = 0.05f;
                     knockback = 1f;
@@ -541,10 +541,11 @@ public class ExoVanillaUnitTypes {
                     pierceArmor = true;
                     buildingDamageMultiplier = 0.3f;
                     colors = new Color[]{
-                            Pal.techBlue,
-                            Color.valueOf("ffd37f"),
+                            Color.valueOf("e8615f").cpy().a(0.5f),
                             Color.valueOf("feb380").cpy().a(0.7f),
-                            Color.valueOf("e8615f").cpy().a(0.5f)
+                            Color.valueOf("ffd37f"),
+                            Pal.techBlue,
+                            Color.valueOf("f4f8ff")
                     };
                 }};
             }});
@@ -733,7 +734,7 @@ public class ExoVanillaUnitTypes {
             engineOffset = 9;
             riseSpeed = descentSpeed = 0.05f;
             speed = 1.32f;
-            hitSize = 28f;
+            hitSize = 22f;
             health = 1000f;
             researchCostMultiplier = 0f;
             weapons.add(new Weapon("EMP") {{
@@ -749,19 +750,19 @@ public class ExoVanillaUnitTypes {
                             progress = PartProgress.reload.curve(Interp.linear);
                             color = colorTo = ExoPal.erekirYellow;
                             layer = Layer.effect;
-                            y = 9;
+                            y = -9;
                             circle = true;
-                            radius = 0;
-                            radiusTo = 2f;
+                            radius = 3;
+                            radiusTo = 0f;
                         }},
                         new ShapePart(){{
                             progress = PartProgress.reload.curve(Interp.linear);
                             color = colorTo = Color.white;
                             layer = Layer.effect;
-                            y = 9;
+                            y = -9;
                             circle = true;
-                            radius = 0;
-                            radiusTo = 1f;
+                            radius = 1.7f;
+                            radiusTo = 0f;
                         }}
                 );
                 shootSound = Sounds.acceleratorLightning2;
@@ -773,7 +774,7 @@ public class ExoVanillaUnitTypes {
                     );
                     statusDuration = 65;
                     lightning = 10;
-                    lightningLength = 100;
+                    lightningLength = 20;
                     lightningColor = ExoPal.erekirYellow;
                     lightningDamage = 10;
                     instantDisappear = true;
@@ -794,14 +795,14 @@ public class ExoVanillaUnitTypes {
                     splashDamageRadius = 200;
                     status = StatusEffects.unmoving;
                     shootEffect = new Effect(50f, 100f, e -> {
-                        e.scaled(13f, b -> {
+                        e.scaled(23f, b -> {
                             color(ExoPal.erekirYellow, b.fout());
-                            Fill.circle(e.x, e.y, rad);
+                            Fill.circle(e.x, e.y, e.fin() * rad);
                         });
 
                         color(ExoPal.erekirYellow);
-                        stroke(e.fout() * 3f);
-                        Lines.circle(e.x, e.y, rad);
+                        stroke(e.fout() * 2f);
+                        Lines.circle(e.x, e.y, e.fin() * rad);
 
                         int points = 10;
                         float offset = Mathf.randomSeed(e.id, 360f);
@@ -811,7 +812,7 @@ public class ExoVanillaUnitTypes {
                             Drawf.tri(e.x + Angles.trnsx(angle, rad), e.y + Angles.trnsy(angle, rad), 3f, 30f * e.fout(), angle/* + s*180f*/);
                             //}
                         }
-                        Drawf.light(e.x, e.y, rad * 1.6f, ExoPal.erekirYellow, e.fout());
+                        Drawf.light(e.x, e.y, e.fin() * rad * 1.6f, ExoPal.erekirYellow, e.fout());
                     });
                 }};
             }});
