@@ -227,7 +227,7 @@ public class ExoVanillaUnitTypes {
                         y = 3.5f;
                         shootSound = Sounds.shootElude;
                         showStatSprite = false;
-                        shoot = new ShootHelix(3, 1.6f);
+                        shoot = new ShootHelix(3, 1.1f);
                         shootY = 0;
                         recoil = 0;
                         bullet = new ExoBasicBulletType(5, 4) {{
@@ -238,6 +238,7 @@ public class ExoVanillaUnitTypes {
                                     energy, 1f
                             );
                             hitColor = Pal.sap;
+                            keepVelocity = false;
                             frontColor = Pal.sapBullet;
                             backColor = healColor = trailColor = Pal.sapBulletBack;
                             status = StatusEffects.sapped;
@@ -290,8 +291,6 @@ public class ExoVanillaUnitTypes {
                 alternate = true;
                 ejectEffect = Fx.none;
                 shoot.firstShotDelay = 30;
-                shoot.shotDelay = 3;
-                shoot.shots = 2;
                 inaccuracy = 3;
                 shootCone = 10f;
                 recoil = 2f;
@@ -333,8 +332,17 @@ public class ExoVanillaUnitTypes {
                             );
                         }}
                 );
-                bullet = new ExoBasicBulletType(6f, 10) {{
-                    width = height = 3.3f;
+                bullet = new ExoEmpBulletType() {{
+                    float rad = 30f;
+                    width = height = 5.3f;
+                    speed = 6;
+                    damage = 10;
+                    scaleLife = true;
+                    lightOpacity = 0.7f;
+                    unitDamageScl = 0.8f;
+                    timeIncrease = 1.3f;
+                    timeDuration = 60f * 7f;
+                    powerDamageScl = 1.5f;
                     addDamageMultiplier(
                             energy, 1f
                     );
@@ -348,7 +356,36 @@ public class ExoVanillaUnitTypes {
                     splashDamage = 5;
                     collidesTeam = true;
                     healPercent = 3.5f;
-                    hitEffect = despawnEffect = new MultiEffect(Fx.circleColorSpark, Fx.hitBulletColor);
+                    hitEffect = despawnEffect = new MultiEffect(
+                            Fx.circleColorSpark,
+                            ExoFx.squarePulse,
+                            Fx.hitBulletColor,
+                            new Effect(50f, 100f, e -> {
+                                e.scaled(7f, b -> {
+                                    color(Pal.techBlue, b.fout());
+                                    Fill.circle(e.x, e.y, rad);
+                                });
+
+                                color(Pal.techBlue);
+                                stroke(e.fout() * 2f);
+                                Lines.circle(e.x, e.y, rad);
+
+                                int points = 4;
+                                float offset = Mathf.randomSeed(e.id, 360f);
+                                for (int i = 0; i < points; i++) {
+                                    float angle = i * 360f / points + offset;
+                                    //for(int s : Mathf.zeroOne){
+                                    // Drawf.tri(e.x + Angles.trnsx(angle, rad), e.y + Angles.trnsy(angle, rad), 6f, 50f * e.fout(), angle/* + s*180f*/);
+                                    // }
+                                    // }
+
+                                    Fill.circle(e.x, e.y, 6f * e.fout());
+                                    color();
+                                    Fill.circle(e.x, e.y, 3f * e.fout());
+                                    Drawf.light(e.x, e.y, rad * 1.6f, Pal.techBlue, e.fout());
+                                }
+                            })
+                    );
                     shootEffect = new MultiEffect(
                             ExoFx.squarePulse,
                             Fx.shootSmallColor
@@ -393,6 +430,7 @@ public class ExoVanillaUnitTypes {
                         x = 8.5f;
                         reload = 48f;
                         xRand = 3f;
+                        shootY = 0;
                         shootCone = 360;
                         baseRotation = -135;
                         ejectEffect = Fx.none;
@@ -404,7 +442,7 @@ public class ExoVanillaUnitTypes {
                         mirror = true;
                         bullet = new BasicBulletType(){{
                             sprite = "large-bomb";
-                            speed = 2;
+                            speed = 4;
                             drag = 0.07f;
 //                            addDamageMultiplier(
 //                                    energy, 0.5f,
@@ -500,6 +538,7 @@ public class ExoVanillaUnitTypes {
                 continuous = true;
                 alwaysContinuous = true;
                 initialShootSound = Sounds.shootSublimate;
+                shootSoundVolume = 0.5f;
                 shootSound = Sounds.shootSublimate;
                 parts.addAll(
                         new EffectSpawnPart() {{
@@ -535,7 +574,7 @@ public class ExoVanillaUnitTypes {
                     flareWidth = 5;
                     width = 7.7f;
                     oscScl = 1.2f;
-                    oscMag = 0.5f;
+                    oscMag = 0.3f;
                     knockback = 1f;
                     pierceCap = 3;
                     pierceArmor = true;
@@ -740,6 +779,7 @@ public class ExoVanillaUnitTypes {
             weapons.add(new Weapon("EMP") {{
                 top = false;
                 reload = 200;
+                shootY = -9;
                 x = 0f;
                 mirror = false;
                 ignoreRotation = true;
@@ -794,15 +834,15 @@ public class ExoVanillaUnitTypes {
                     splashDamage = 30f;
                     splashDamageRadius = 200;
                     status = StatusEffects.unmoving;
-                    shootEffect = new Effect(14f, 100f, e -> {
-                        e.scaled(10f, b -> {
+                    shootEffect = new Effect(30f, 100f, e -> {
+                        e.scaled(25f, b -> {
                             color(ExoPal.erekirYellow, b.fout());
-                            Fill.circle(e.x, e.y, e.fin() * rad);
+                            Fill.circle(e.x, e.y, rad);
                         });
 
                         color(ExoPal.erekirYellow);
                         stroke(e.fout() * 2f);
-                        Lines.circle(e.x, e.y, e.fin() * rad);
+                        Lines.circle(e.x, e.y, rad);
 
                         int points = 10;
                         float offset = Mathf.randomSeed(e.id, 360f);
@@ -812,7 +852,7 @@ public class ExoVanillaUnitTypes {
                             Drawf.tri(e.x + Angles.trnsx(angle, rad), e.y + Angles.trnsy(angle, rad), 3f, 30f * e.fout(), angle/* + s*180f*/);
                             //}
                         }
-                        Drawf.light(e.x, e.y, e.fin() * rad * 1.6f, ExoPal.erekirYellow, e.fout());
+                        Drawf.light(e.x, e.y, rad * 1.6f, ExoPal.erekirYellow, e.fout());
                     });
                 }};
             }});
@@ -860,9 +900,9 @@ public class ExoVanillaUnitTypes {
             mineHardnessScaling = false;
 
             drag = 0.02f;
-            speed = 9f;
-            rotateSpeed = 3f;
-            accel = 0.04f;
+            speed = 12f;
+            rotateSpeed = 1.7f;
+            accel = 0.02f;
             itemCapacity = 55;
             lowAltitude = false;
             faceTarget = true;
@@ -894,12 +934,22 @@ public class ExoVanillaUnitTypes {
                         minSpeed = 1.8f;
                         maxSpeed = 2f;
                     }},
+                    new ExoMoveLightningAbility() {{
+                        damage = 10;
+                        length = 17;
+                        y = 7f;
+                        color = Pal.techBlue;
+                        alternate = false;
+                        heatRegion = "exogenesis-director-voltshock";
+                        minSpeed = 1.1f;
+                        maxSpeed = 1.8f;
+                    }},
                     new MoveEffectAbility() {{
                         minVelocity = 2;
                         interval = 1;
                         parentizeEffects = true;
                         rotateEffect = true;
-                        rotation = -135;
+                        rotation = 135;
                         x = -10.25f;
                         y = 4.25f;
                         color = Pal.techBlue;
@@ -910,7 +960,7 @@ public class ExoVanillaUnitTypes {
                         interval = 1;
                         parentizeEffects = true;
                         rotateEffect = true;
-                        rotation = 135;
+                        rotation = -135;
                         x = 10.25f;
                         y = 4.25f;
                         color = Pal.techBlue;
@@ -918,48 +968,104 @@ public class ExoVanillaUnitTypes {
                     }}
             );
             weapons.add(
-                    new Weapon("director-missiles") {{
+                    new Weapon(name + "-weapon") {{
                         top = false;
                         y = -4.25f;
                         x = 8.5f;
-                        reload = 48f;
-                        xRand = 3f;
-                        shootCone = 360;
                         baseRotation = -135;
-                        ejectEffect = Fx.none;
-                        shoot.shotDelay = 4;
-                        shoot.shots = 8;
-                        recoil = 0f;
-                        shootSound = Sounds.shootCleroi;
-                        alternate = false;
+                        controllable = false;
+                        alwaysShootWhenMoving = true;
+                        minShootVelocity = 1.25f;
                         mirror = true;
-                        bullet = new ExoMissileBulletType() {{
-                            sprite = "missile-large";
-                            addDamageMultiplier(
-                                    energy, 0.5f,
-                                    explosive, 0.5f
-                            );
-                            homingRange = 180;
-                            homingDelay = 1.6f;
-                            homingPower = 0.3f;
-                            speed = 9;
-                            drag = 0.001f;
-                            damage = 15;
-                            lifetime = 40f;
-                            height = 7;
-                            width = 4;
-                            keepVelocity = false;
-                            hitEffect = despawnEffect = Fx.hitBulletColor;
-                            shootEffect = Fx.none;
-                            frontColor = Color.white;
-                            hitSound = Sounds.none;
-                            trailLength = 6;
-                            trailWidth = 2.5f;
+                        rotate = false;
+                        rotationLimit = 40;
+                        alternate = false;
+                        ejectEffect = Fx.none;
+                        shootY = 0;
+                        continuous = true;
+                        alwaysContinuous = true;
+                        shootSound = Sounds.none;
+                        parts.addAll(
+                                new EffectSpawnPart() {{
+                                    useProgress = true;
+                                    parentizeEffects = true;
+                                    y = 0f;
+                                    effect = ExoShootFx.directorEngine;
+                                    progress = PartProgress.recoil;
+                                    randomEffectRot = 5;
+                                    effectChance = 0.2f;
+                                }}
+                        );
+                        bullet = new ContinuousFlameBulletType(){{
+                            damage = 10f;
+                            length = 90;
+                            lifetime = 45;
+                            drawFlare = false;
                             hitColor = Pal.techBlue;
-                            trailWidth = 1.3f;
-                            backColor = healColor = trailColor = Pal.techBlue;
+                            shootEffect = Fx.none;
+                            hitEffect = Fx.hitFlameBeam;
+                            width = 4.7f;
+                            oscScl = 1.2f;
+                            oscMag = 0.3f;
+                            knockback = 1f;
+                            colors = new Color[]{
+                                    Color.valueOf("2645df").cpy().a(0.7f),
+                                    Color.valueOf("2645df").cpy().a(0.5f),
+                                    Color.valueOf("4f7ddf"),
+                                    Pal.techBlue,
+                                    Color.white
+                            };
                         }};
-                    }});
+                    }},
+                    new Weapon(name + "-weapon") {{
+                        top = false;
+                        y = -7.75f;
+                        x = 0f;
+                        baseRotation = -180;
+                        controllable = false;
+                        alwaysShootWhenMoving = true;
+                        minShootVelocity = 1.8f;
+                        mirror = false;
+                        rotate = false;
+                        alternate = false;
+                        ejectEffect = Fx.none;
+                        shootY = 0;
+                        continuous = true;
+                        alwaysContinuous = true;
+                        shootSound = Sounds.none;
+                        parts.addAll(
+                                new EffectSpawnPart() {{
+                                    useProgress = true;
+                                    parentizeEffects = true;
+                                    y = 0f;
+                                    effect = ExoShootFx.directorEngine;
+                                    progress = PartProgress.recoil;
+                                    randomEffectRot = 5;
+                                    effectChance = 0.2f;
+                                }}
+                        );
+                        bullet = new ContinuousFlameBulletType(){{
+                            damage = 15f;
+                            length = 130;
+                            lifetime = 45;
+                            drawFlare = false;
+                            hitColor = Pal.techBlue;
+                            shootEffect = Fx.none;
+                            hitEffect = Fx.hitFlameBeam;
+                            width = 6f;
+                            oscScl = 1.2f;
+                            oscMag = 0.3f;
+                            knockback = 1f;
+                            colors = new Color[]{
+                                    Color.valueOf("2645df").cpy().a(0.7f),
+                                    Color.valueOf("2645df").cpy().a(0.5f),
+                                    Color.valueOf("4f7ddf"),
+                                    Pal.techBlue,
+                                    Color.white
+                            };
+                        }};
+                    }}
+            );
         }};
 
         bedrockBreaker = new HadroxUnitType("mt-mrk2-bedrock-breaker"){{
