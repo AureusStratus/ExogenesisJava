@@ -447,7 +447,7 @@ public class ExoVanillaUnitTypes {
 
                             healPercent = 5f;
                             splashDamage = 30f;
-                            splashDamageRadius = 222f;
+                            splashDamageRadius = 22f;
                             damage = splashDamage;
                         }};
                     }});
@@ -519,23 +519,23 @@ public class ExoVanillaUnitTypes {
                             progress = PartProgress.heat;
                         }}
                 );
-                bullet = new ExoContinuousLaserBulletType(){{
+                bullet = new ContinuousFlameBulletType(){{
                     damage = 30f;
-                    length = 180;
-                    fadeTime = 35;
-                    addDamageMultiplier(
-                            thermal, 1f
-                    );
-//                    drawFlare = true;
-//                    flareColor = Color.valueOf("feb380");
+                    length = 120;
+                    lifetime = 35;
+//                    addDamageMultiplier(
+//                            thermal, 1f
+//                    );
+                    drawFlare = true;
+                    flareColor = Color.valueOf("feb380");
                     hitColor = Color.valueOf("feb380");
                     shootEffect = Fx.none;
                     hitEffect = Fx.hitFlameBeam;
-//                    flareLength = 20;
-//                    flareWidth = 5;
+                    flareLength = 20;
+                    flareWidth = 5;
                     width = 7.7f;
                     oscScl = 1.2f;
-                    oscMag = 0.05f;
+                    oscMag = 0.5f;
                     knockback = 1f;
                     pierceCap = 3;
                     pierceArmor = true;
@@ -794,8 +794,8 @@ public class ExoVanillaUnitTypes {
                     splashDamage = 30f;
                     splashDamageRadius = 200;
                     status = StatusEffects.unmoving;
-                    shootEffect = new Effect(50f, 100f, e -> {
-                        e.scaled(23f, b -> {
+                    shootEffect = new Effect(14f, 100f, e -> {
+                        e.scaled(10f, b -> {
                             color(ExoPal.erekirYellow, b.fout());
                             Fill.circle(e.x, e.y, e.fin() * rad);
                         });
