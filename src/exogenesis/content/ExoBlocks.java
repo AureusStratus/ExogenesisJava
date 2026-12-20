@@ -490,7 +490,7 @@ public class ExoBlocks{
             health = 2500;
             armor = 10;
             polyColor = Pal.meltdownHit;
-            polyRadius = 15f;
+            polyRadius = 18f;
             polySides = 360;
             polyStroke = 1.2f;
             unitBuildTime = 60f * 4f;
