@@ -92,7 +92,7 @@ public class ExoVanillaUnitTypes {
         alephMech = new UnitType("aleph") {{
             constructor = MechUnit::create;
             controller = u -> new CargoAI();
-            boostMultiplier = 2f;
+            boostMultiplier = 3f;
             buildSpeed = 0.68f;
             canBoost = true;
             mineSpeed = 5.5f;
@@ -255,7 +255,7 @@ public class ExoVanillaUnitTypes {
         tauMech = new UnitType("tau") {{
             constructor = MechUnit::create;
             controller = u -> new CargoAI();
-            boostMultiplier = 2f;
+            boostMultiplier = 3f;
             buildSpeed = 0.82f;
             canBoost = true;
             mineSpeed = 8.3f;
