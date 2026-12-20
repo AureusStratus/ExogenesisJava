@@ -381,7 +381,7 @@ public class ExoVanillaUnitTypes {
 
                                     Fill.circle(e.x, e.y, 6f * e.fout());
                                     color();
-                                    Fill.circle(e.x, e.y, 3f * e.fout());
+                                    Fill.circle(e.x, e.y, 1.5f * e.fout());
                                     Drawf.light(e.x, e.y, rad * 1.6f, Pal.techBlue, e.fout());
                                 }
                             })
@@ -951,7 +951,7 @@ public class ExoVanillaUnitTypes {
                         rotateEffect = true;
                         rotation = 135;
                         x = -10.25f;
-                        y = 4.25f;
+                        y = 7.25f;
                         color = Pal.techBlue;
                         effect = ExoFx.singleSpark;
                     }},
@@ -962,7 +962,7 @@ public class ExoVanillaUnitTypes {
                         rotateEffect = true;
                         rotation = -135;
                         x = 10.25f;
-                        y = 4.25f;
+                        y = 7.25f;
                         color = Pal.techBlue;
                         effect = ExoFx.singleSpark;
                     }}
@@ -972,6 +972,7 @@ public class ExoVanillaUnitTypes {
                         top = false;
                         y = -4.25f;
                         x = 8.5f;
+                        reload = 5;
                         baseRotation = -135;
                         controllable = false;
                         alwaysShootWhenMoving = true;
@@ -983,7 +984,6 @@ public class ExoVanillaUnitTypes {
                         ejectEffect = Fx.none;
                         shootY = 0;
                         continuous = true;
-                        alwaysContinuous = true;
                         shootSound = Sounds.none;
                         parts.addAll(
                                 new EffectSpawnPart() {{
@@ -999,7 +999,7 @@ public class ExoVanillaUnitTypes {
                         bullet = new ContinuousFlameBulletType(){{
                             damage = 10f;
                             length = 90;
-                            lifetime = 45;
+                            lifetime = 5.5f;
                             drawFlare = false;
                             hitColor = Pal.techBlue;
                             shootEffect = Fx.none;
@@ -1021,17 +1021,17 @@ public class ExoVanillaUnitTypes {
                         top = false;
                         y = -7.75f;
                         x = 0f;
+                        reload = 5;
                         baseRotation = -180;
                         controllable = false;
                         alwaysShootWhenMoving = true;
-                        minShootVelocity = 1.8f;
+                        minShootVelocity = 1.1f;
                         mirror = false;
                         rotate = false;
                         alternate = false;
                         ejectEffect = Fx.none;
                         shootY = 0;
                         continuous = true;
-                        alwaysContinuous = true;
                         shootSound = Sounds.none;
                         parts.addAll(
                                 new EffectSpawnPart() {{
@@ -1047,7 +1047,7 @@ public class ExoVanillaUnitTypes {
                         bullet = new ContinuousFlameBulletType(){{
                             damage = 15f;
                             length = 130;
-                            lifetime = 45;
+                            lifetime = 5.5f;
                             drawFlare = false;
                             hitColor = Pal.techBlue;
                             shootEffect = Fx.none;
