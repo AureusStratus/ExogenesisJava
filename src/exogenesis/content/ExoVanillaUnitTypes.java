@@ -334,6 +334,7 @@ public class ExoVanillaUnitTypes {
                 );
                 bullet = new ExoEmpBulletType() {{
                     float rad = 30f;
+                    radius = rad;
                     width = height = 5.3f;
                     speed = 6;
                     damage = 10;
@@ -559,7 +560,7 @@ public class ExoVanillaUnitTypes {
                         }}
                 );
                 bullet = new ContinuousFlameBulletType(){{
-                    damage = 30f;
+                    damage = 45f;
                     length = 120;
                     lifetime = 35;
 //                    addDamageMultiplier(
@@ -972,18 +973,19 @@ public class ExoVanillaUnitTypes {
                         top = false;
                         y = -4.25f;
                         x = 8.5f;
-                        reload = 5;
                         baseRotation = -135;
                         controllable = false;
+                        alwaysShooting = true;
                         alwaysShootWhenMoving = true;
                         minShootVelocity = 1.25f;
+                        continuous = true;
+                        alwaysContinuous = true;
                         mirror = true;
                         rotate = false;
                         rotationLimit = 40;
                         alternate = false;
                         ejectEffect = Fx.none;
                         shootY = 0;
-                        continuous = true;
                         shootSound = Sounds.none;
                         parts.addAll(
                                 new EffectSpawnPart() {{
@@ -999,7 +1001,6 @@ public class ExoVanillaUnitTypes {
                         bullet = new ContinuousFlameBulletType(){{
                             damage = 10f;
                             length = 90;
-                            lifetime = 5.5f;
                             drawFlare = false;
                             hitColor = Pal.techBlue;
                             shootEffect = Fx.none;
@@ -1024,8 +1025,11 @@ public class ExoVanillaUnitTypes {
                         reload = 5;
                         baseRotation = -180;
                         controllable = false;
+                        alwaysShooting = true;
                         alwaysShootWhenMoving = true;
-                        minShootVelocity = 1.1f;
+                        minShootVelocity = 1.75f;
+                        continuous = true;
+                        alwaysContinuous = true;
                         mirror = false;
                         rotate = false;
                         alternate = false;
