@@ -976,8 +976,7 @@ public class ExoVanillaUnitTypes {
                         baseRotation = -135;
                         controllable = false;
                         alwaysShooting = true;
-                        alwaysShootWhenMoving = true;
-                        minShootVelocity = 1.25f;
+                        minShootVelocity = 1.85f;
                         continuous = true;
                         alwaysContinuous = true;
                         mirror = true;
@@ -1000,14 +999,14 @@ public class ExoVanillaUnitTypes {
                         );
                         bullet = new ContinuousFlameBulletType(){{
                             damage = 10f;
-                            length = 90;
+                            length = 50;
                             drawFlare = false;
                             hitColor = Pal.techBlue;
                             shootEffect = Fx.none;
                             hitEffect = Fx.hitFlameBeam;
                             width = 4.7f;
                             oscScl = 1.2f;
-                            oscMag = 0.3f;
+                            oscMag = 0.4f;
                             knockback = 1f;
                             colors = new Color[]{
                                     Color.valueOf("2645df").cpy().a(0.7f),
@@ -1022,12 +1021,10 @@ public class ExoVanillaUnitTypes {
                         top = false;
                         y = -7.75f;
                         x = 0f;
-                        reload = 5;
                         baseRotation = -180;
                         controllable = false;
                         alwaysShooting = true;
-                        alwaysShootWhenMoving = true;
-                        minShootVelocity = 1.75f;
+                        minShootVelocity = 1.85f;
                         continuous = true;
                         alwaysContinuous = true;
                         mirror = false;
@@ -1035,7 +1032,6 @@ public class ExoVanillaUnitTypes {
                         alternate = false;
                         ejectEffect = Fx.none;
                         shootY = 0;
-                        continuous = true;
                         shootSound = Sounds.none;
                         parts.addAll(
                                 new EffectSpawnPart() {{
@@ -1058,7 +1054,7 @@ public class ExoVanillaUnitTypes {
                             hitEffect = Fx.hitFlameBeam;
                             width = 6f;
                             oscScl = 1.2f;
-                            oscMag = 0.3f;
+                            oscMag = 0.51f;
                             knockback = 1f;
                             colors = new Color[]{
                                     Color.valueOf("2645df").cpy().a(0.7f),
