@@ -114,7 +114,6 @@ public class ExoBlocks{
                     new DrawCrucibleFlame(){{
                         flameColor = Color.valueOf("fc8e6d");
                         particleSize = 4.2f;
-                        particleInterp = Interp.pow5In;
                         particleRad = 13;
                         particleLife = 40.0F;
                         particles = 60;
@@ -184,62 +183,6 @@ public class ExoBlocks{
                         glowIntensity = 0.8f;
                         glowScale = 30f;
                         alpha = 0.8f;
-                    }},
-                    new DrawFlame() {{
-                        flameRadius = 2;
-                        flameRadiusInMag = 1f;
-                        flameX = 5;
-                        flameY = 11;
-                        flameColor = Color.valueOf("848ef6");
-                    }},
-                    new DrawFlame() {{
-                        flameRadius = 2;
-                        flameRadiusInMag = 1f;
-                        flameX = -5;
-                        flameY = 11;
-                        flameColor = Color.valueOf("848ef6");
-                    }},
-                    new DrawFlame() {{
-                        flameRadius = 2;
-                        flameRadiusInMag = 1f;
-                        flameX = 5;
-                        flameY = -11;
-                        flameColor = Color.valueOf("848ef6");
-                    }},
-                    new DrawFlame() {{
-                        flameRadius = 2;
-                        flameRadiusInMag = 1f;
-                        flameX = -5;
-                        flameY = -11;
-                        flameColor = Color.valueOf("848ef6");
-                    }},
-                    new DrawFlame() {{
-                        flameRadius = 2;
-                        flameRadiusInMag = 1f;
-                        flameX = 11;
-                        flameY = -5;
-                        flameColor = Color.valueOf("848ef6");
-                    }},
-                    new DrawFlame() {{
-                        flameRadius = 2;
-                        flameRadiusInMag = 1f;
-                        flameX = 11;
-                        flameY = 5;
-                        flameColor = Color.valueOf("848ef6");
-                    }},
-                    new DrawFlame() {{
-                        flameRadius = 2;
-                        flameRadiusInMag = 1f;
-                        flameX = -11;
-                        flameY = -5;
-                        flameColor = Color.valueOf("848ef6");
-                    }},
-                    new DrawFlame() {{
-                        flameRadius = 2;
-                        flameRadiusInMag = 1f;
-                        flameX = -11;
-                        flameY = 5;
-                        flameColor = Color.valueOf("848ef6");
                     }},
                     new DrawFlame() {{
                         flameRadius = 6;
@@ -728,7 +671,7 @@ public class ExoBlocks{
                 shrinkX = shrinkY = 0;
                 shieldDamageMultiplier = 1.25f;
                 lifetime = 20.1f;
-                hitEffect = despawnEffect = Fx.hitLancer;
+                hitEffect = despawnEffect = new MultiEffect(Fx.colorSparkBig);
             }};
         }};
         comet = new PowerTurret("comet"){{
@@ -738,7 +681,7 @@ public class ExoBlocks{
             shoot.firstShotDelay = 45f;
 
             recoil = 2f;
-            reload = 60f;
+            reload = 75f;
             shake = 2f;
             shootEffect = Fx.lancerLaserShoot;
             smokeEffect = Fx.none;
@@ -823,7 +766,7 @@ public class ExoBlocks{
             recoil = 0f;
             reload = 180f;
             shake = 2f;
-            shootEffect = Fx.lancerLaserShoot;
+            shootEffect = new MultiEffect(Fx.lancerLaserShoot, ExoFx.hitEmpColorSpark);
             smokeEffect = Fx.none;
             heatColor = Color.red;
             size = 4;
@@ -885,7 +828,7 @@ public class ExoBlocks{
             reload = 320f;
             rotateSpeed = 0.8f;
             shake = 2f;
-            shootEffect = ExoShootFx.HaborymShootColor;
+            shootEffect = new MultiEffect(ExoShootFx.HaborymShootColor, ExoFx.colorSparkShoot);
             smokeEffect = Fx.none;
             heatColor = Color.red;
             size = 5;
@@ -929,9 +872,9 @@ public class ExoBlocks{
             requirements(Category.turret, with(Items.lead, 900, Items.silicon, 300, Items.surgeAlloy, 250, Items.plastanium, 175, Items.thorium, 250));
             range = 220f;
             recoil = 3f;
-            reload = 130f;
+            reload = 160f;
             shake = 2f;
-            shootEffect = Fx.lancerLaserShoot;
+            shootEffect = new MultiEffect(Fx.lancerLaserShoot, Fx.shootBig);
             smokeEffect = ExoShootFx.neutronShoot;
             heatColor = Color.red;
             size = 4;
@@ -946,21 +889,21 @@ public class ExoBlocks{
             shoot = new ShootPattern(){{
                 shots = 3;
                 firstShotDelay = 40f;
-                shotDelay = 5;
+                shotDelay = 10;
             }};
 
             consumePower(18f);
 
-            shootType = new RicochetBulletType(8f, 285) {{
-                chargeEffect = new MultiEffect(Fx.lancerLaserCharge, Fx.lancerLaserChargeBegin);
+            shootType = new RicochetBulletType(5f, 285) {{
+                chargeEffect = new MultiEffect(ExoChargeFx.energyLaserCharge, ExoChargeFx.energyLaserChargeBegin);
                 backColor = lightningColor = hitColor = trailColor = Pal.lancerLaser;
+                sprite = "large-orb";
                 addDamageMultiplier(
                         energy, 1f,
                         kinetic, 0.2f
-
                 );
-                maxJumps = 5;
-                jumpRange = 60;
+                maxJumps = 2;
+                jumpRange = 90;
                 lightning = 5;
                 lightningLength = 5;
                 lightningLengthRand = 7;
@@ -970,17 +913,13 @@ public class ExoBlocks{
                 statusDuration = 50;
                 frontColor = Color.white;
                 knockback = 20;
-                pierceArmor = true;
-                pierce = true;
-                pierceCap = 1;
-                trailWidth = 4f;
-                trailLength = 16;
-                width = 17;
-                height = 26;
+                trailWidth = 2f;
+                trailLength = 6;
+                width = height = 16;
                 shrinkX = shrinkY = 0;
                 shieldDamageMultiplier = 1.25f;
                 lifetime = 50;
-                hitEffect = despawnEffect = Fx.hitLancer;
+                hitEffect = despawnEffect = new MultiEffect(Fx.hitLancer, ExoFx.hitEmpColorSpark);
             }};
         }};
         indurance = new PowerTurret("thermic-blaster"){{
@@ -994,7 +933,7 @@ public class ExoBlocks{
             }};
             shootY = 14;
             recoil = 2f;
-            reload = 6f;
+            reload = 8f;
             shake = 1.5f;
             cooldownTime = 80;
             shootEffect = new MultiEffect(Fx.shootBigColor, ExoShootFx.colorSparkShootSmall);
@@ -1039,13 +978,11 @@ public class ExoBlocks{
                 trailLength = 4;
                 velocityRnd = 0.11f;
                 smokeEffect = Fx.shootSmokeDisperse;
-                mixColorTo = Pal.slagOrange;
-                mixColorFrom = Pal.lightFlame;
                 frontColor = Pal.lighterOrange;
                 lightColor = Color.orange;
                 lightOpacity = 0.7f;
                 backColor = trailColor = hitColor = Pal.meltdownHit;
-                lifetime = 18f;
+                lifetime = 12f;
 
                 hitEffect = despawnEffect = Fx.hitBulletColor;
                 fragBullet = new ExoBasicBulletType(8.5f, 15){{
@@ -1839,9 +1776,9 @@ public class ExoBlocks{
                             effect = new ParticleEffect(){{
                                 particles = 2;
                                 length = 30;
-                                lifetime = 60;
-                                sizeFrom = 2.9f;
-                                sizeTo = 5;
+                                lifetime = 30;
+                                sizeFrom = 4.9f;
+                                sizeTo = 2;
                                 cone = 4;
                                 offset = -120;
                                 useRotation = true;

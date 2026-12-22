@@ -121,7 +121,7 @@ public class ExoVanillaUnitTypes {
 
                 bullet = new ExoShrapnelBulletType(){{
                     length = 70;
-                    damage = 16f;
+                    damage = 19f;
                     pierceArmor = true;
                     addDamageMultiplier(
                             kinetic, 0.5f,
@@ -335,13 +335,13 @@ public class ExoVanillaUnitTypes {
                 bullet = new ExoEmpBulletType() {{
                     float rad = 30f;
                     radius = rad;
-                    width = height = 5.3f;
+                    width = height = 7.3f;
                     speed = 6;
                     damage = 10;
                     scaleLife = true;
                     lightOpacity = 0.7f;
-                    unitDamageScl = 0.8f;
-                    timeIncrease = 1.3f;
+                    powerSclDecrease = 0.5f;
+                    timeIncrease = 1.2f;
                     timeDuration = 60f * 7f;
                     powerDamageScl = 1.5f;
                     addDamageMultiplier(
@@ -351,7 +351,7 @@ public class ExoVanillaUnitTypes {
                     shrinkX = shrinkY = 0;
                     drag = 0.03f;
                     lifetime = 32f;
-                    trailWidth = 1.8f;
+                    trailWidth = 2.2f;
                     trailLength = 5;
                     splashDamageRadius = 20;
                     splashDamage = 5;
@@ -376,15 +376,14 @@ public class ExoVanillaUnitTypes {
                                 for (int i = 0; i < points; i++) {
                                     float angle = i * 360f / points + offset;
                                     //for(int s : Mathf.zeroOne){
-                                    // Drawf.tri(e.x + Angles.trnsx(angle, rad), e.y + Angles.trnsy(angle, rad), 6f, 50f * e.fout(), angle/* + s*180f*/);
+                                    Drawf.tri(e.x + Angles.trnsx(angle, rad), e.y + Angles.trnsy(angle, rad), 6f, 50f * e.fout(), angle/* + s*180f*/);
                                     // }
-                                    // }
+                                    }
 
                                     Fill.circle(e.x, e.y, 6f * e.fout());
                                     color();
                                     Fill.circle(e.x, e.y, 1.5f * e.fout());
                                     Drawf.light(e.x, e.y, rad * 1.6f, Pal.techBlue, e.fout());
-                                }
                             })
                     );
                     shootEffect = new MultiEffect(
@@ -416,7 +415,7 @@ public class ExoVanillaUnitTypes {
             faceTarget = false;
             hitSize = 12.05f;
             engineSize = 3.4f;
-            payloadCapacity = (2 * 2) * tilePayload;
+            payloadCapacity = (3 * 3) * tilePayload;
             buildSpeed = 0.82f;
             setEnginesMirror(
                     new UnitEngine(5f, 5f, 2.5f, -25f),
@@ -4539,6 +4538,7 @@ public class ExoVanillaUnitTypes {
                 rotate = true;
                 rotateSpeed = 2.2f;
                 shootSound = ExoSounds.laserPew;
+                shootSoundVolume = 0.8f;
                 soundPitchMax = 1.3f;
                 mirror = false;
                 x = 0f;

@@ -128,6 +128,24 @@ public class ExoChargeFx {
         Drawf.light(e.x, e.y, e.fin() * 20f, Pal.heal, 0.7f);
     }).followParent(true).rotWithParent(true),
 
+    energyLaserChargeBegin = new Effect(60f, e -> {
+        float margin = 1f - Mathf.curve(e.fin(), 0.9f);
+        float fin = Math.min(margin, e.fin());
+
+        color(Pal.lancerLaser);
+        Fill.circle(e.x, e.y, fin * 6f);
+
+        color();
+        Fill.circle(e.x, e.y, fin * 3f);
+    }),
+
+    energyLaserCharge = new Effect(38f, e -> {
+        color(Pal.lancerLaser);
+
+        randLenVectors(e.id, 14, 1f + 20f * e.fout(), e.rotation, 170f, (x, y) -> {
+            lineAngle(e.x + x, e.y + y, Mathf.angle(x, y), e.fslope() * 3f + 1f);
+        });
+    }),
     demiurgeCharge = new Effect(106f, e -> {
         color(ExoPal.empyreanIndigo);
 
