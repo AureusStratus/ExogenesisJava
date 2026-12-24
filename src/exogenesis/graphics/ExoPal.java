@@ -14,6 +14,9 @@ thermalColor = Color.valueOf("e34047"),
 oxideBack = Color.valueOf("a0b380"),
 oxideMix = Color.valueOf("8dd65f"),
 oxideFront = Color.valueOf("e4ffd6"),
+voltriumFront = Color.valueOf("a0abff"),
+voltriumBack = Color.valueOf("4e5dff"),
+
 
 indigoFront = Color.valueOf("cec4ff"),
 indigoBack = Color.valueOf("957eff"),

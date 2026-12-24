@@ -805,10 +805,17 @@ public class ExoBlocks{
                 addDamageMultiplier(
                         energy, 1f
                 );
+                shootEffect = new MultiEffect(Fx.lancerLaserShoot,
+                        new WrapEffect() {{
+                            effect = ExoFx.hitEmpColorSpark;
+                            color = Pal.lancerLaser;
+                        }}
+                );
                 chargeEffect = new MultiEffect(Fx.lancerLaserCharge, Fx.lancerLaserChargeBegin);
                 damage = 540;
                 boltNum = 5;
                 sideAngle = 45f;
+                hitColor = Pal.lancerLaser;
                 shootEffect = ExoFx.colorSparkShoot;
                 buildingDamageMultiplier = 0.25f;
                 hitEffect = ExoFx.coloredHitLarge;
@@ -828,7 +835,12 @@ public class ExoBlocks{
             reload = 320f;
             rotateSpeed = 0.8f;
             shake = 2f;
-            shootEffect = new MultiEffect(ExoShootFx.HaborymShootColor, ExoFx.colorSparkShoot);
+            shootEffect = new MultiEffect(ExoShootFx.HaborymShootColor,
+                    new WrapEffect() {{
+                        effect = ExoFx.hitEmpColorSpark;
+                        color = Pal.lancerLaser;
+                    }}
+            );
             smokeEffect = Fx.none;
             heatColor = Color.red;
             size = 5;
@@ -837,6 +849,7 @@ public class ExoBlocks{
             cooldownTime = 380;
             targetAir = false;
             shootSound = ExoSounds.energyCannon;
+            shootSoundVolume = 0.5f;
             coolant = consumeCoolant(0.6f);
             consumePower(42.0f);
             drawer = new DrawTurret(){{
@@ -850,7 +863,7 @@ public class ExoBlocks{
                 );
             }};
 
-            shootType = new AcceleratingLaserBulletType(100f) {{
+            shootType = new AcceleratingLaserBulletType(200f) {{
                 lifetime = 80f;
                 maxLength = 340f;
                 laserSpeed = 85f;
@@ -894,7 +907,7 @@ public class ExoBlocks{
 
             consumePower(18f);
 
-            shootType = new RicochetBulletType(5f, 285) {{
+            shootType = new RicochetBulletType(5f, 185) {{
                 chargeEffect = new MultiEffect(ExoChargeFx.energyLaserCharge, ExoChargeFx.energyLaserChargeBegin);
                 backColor = lightningColor = hitColor = trailColor = Pal.lancerLaser;
                 sprite = "large-orb";
@@ -1172,7 +1185,7 @@ public class ExoBlocks{
                 parts.addAll(
                         new FlarePart(){{
                             progress = PartProgress.life;
-                            color1 = ExoPal.indigoBack;
+                            color1 = ExoPal.voltriumBack;
                             sides = 2;
                             radius = 32;
                             radiusTo = 32;
@@ -1186,8 +1199,8 @@ public class ExoBlocks{
                 velocityRnd = 0.11f;
                 shootEffect = Fx.shootBigColor;
                 smokeEffect = Fx.shootSmokeDisperse;
-                frontColor = ExoPal.indigoFront;
-                backColor = trailColor = hitColor = ExoPal.indigoBack;
+                frontColor = ExoPal.voltriumFront;
+                backColor = trailColor = hitColor = ExoPal.voltriumBack;
                 lifetime = 34f;
 
                 hitEffect = despawnEffect = Fx.hitBulletColor;
@@ -1216,7 +1229,7 @@ public class ExoBlocks{
             size = 5;
             shake = 2f;
             range = 300f;
-            reload = 110f;
+            reload = 150f;
             shootY = 17;
             rotateSpeed = 5f;;
             shootSound = ExoSounds.energyShoot2;
@@ -1251,7 +1264,24 @@ public class ExoBlocks{
             shootType = new DecayBulletType(3.5f, 424f){{
                 drag = 0.006f;
                 lifetime = 88f;
-                shootEffect = new MultiEffect(Fx.shootBigColor, Fx.colorSparkBig, ExoShootFx.colorSparkShootSmall);
+                shootEffect = new MultiEffect(
+                        new Effect(10, e -> {
+                            color(ExoPal.cronusRedlight, ExoPal.cronusRed, e.fin());
+                            float w = 1.2f + 7 * e.fout();
+
+                            Drawf.tri(e.x, e.y, w, 45f * e.fout(), e.rotation);
+                            color(ExoPal.cronusRedlight, ExoPal.cronusRed, e.fin());
+
+                            for(int i : Mathf.signs){
+                                Drawf.tri(e.x, e.y, w * 0.9f, 18f * e.fout(), e.rotation + i * 90f);
+                            }
+
+                            Drawf.tri(e.x, e.y, w, 4f * e.fout(), e.rotation + 180f);
+                        }),
+                        Fx.shootBigColor,
+                        ExoFx.hitEmpColorSpark,
+                        ExoShootFx.colorSparkShootSmall
+                );
                 chargeEffect = new MultiEffect(ExoChargeFx.superCriticalCharge, ExoChargeFx.superCriticalChargeBegin);
                 addDamageMultiplier(
                         thermal, 0.8f,
@@ -1272,10 +1302,11 @@ public class ExoBlocks{
                 decayEffect = ExoFx.decayEffectLong;
                 height = 18f;
                 width = 12f;
-                decayBullet = new ExoBasicBulletType(4.8f, 84f){
-                    {
+                decayBullet = new ExoBasicBulletType(4.8f, 84f){{
                         drag = 0.04f;
                         lifetime = 18f;
+                        weaveMag = 1;
+                        weaveScale = 2;
                         addDamageMultiplier(
                                 thermal, 0.8f,
                                 energy, 0.2f
@@ -1320,35 +1351,62 @@ public class ExoBlocks{
         dread = new ItemTurret("dread"){{
             requirements(Category.turret, with(ExoItems.osmium, 345, Items.graphite, 400, Items.surgeAlloy, 350, ExoItems.voltriumAlloy, 175, Items.thorium, 250));
             ammo(
-                    Items.metaglass, new FlakBulletType(4f, 6){{
-                        ammoMultiplier = 2f;
-                        shootEffect = Fx.shootSmall;
-                        reloadMultiplier = 0.8f;
-                        width = 6f;
-                        height = 11f;
-                        hitEffect = Fx.flakExplosion;
-                        splashDamage = 45f;
-                        splashDamageRadius = 25f;
-                        fragBullet = new BasicBulletType(3f, 12, "bullet"){{
-                            width = 5f;
-                            height = 12f;
-                            shrinkY = 1f;
-                            lifetime = 20f;
-                            backColor = Pal.gray;
-                            frontColor = Color.white;
-                            despawnEffect = Fx.none;
-                        }};
-                        fragBullets = 4;
-                        explodeRange = 20f;
-                        collidesGround = true;
+                    ExoItems.voltriumAlloy, new ExoRailBulletType(){{
+                        length = 160f;
+                        addDamageMultiplier(
+                                energy, 0.5f,
+                                kinetic, 0.5f
+                        );
+                        damage = 1000f;
+                        hitColor = ExoPal.voltriumBack;
+                        hitEffect = ExoFx.ColorRailHit;
+                        shootEffect = new MultiEffect(
+                                ExoFx.instShootExo,
+                                ExoFx.shootGiant
+                        );
+                        pierceDamageFactor = 0.8f;
+                        smokeEffect = Fx.colorSpark;
+                        endEffect = new Effect(14f, e -> {
+                            color(ExoPal.voltriumFront, ExoPal.voltriumBack, e.fin());
+                            Drawf.tri(e.x, e.y, e.fout() * 8.5f, 10f, e.rotation);
+                        });
+                        lineEffect = new Effect(20f, e -> {
+                            if(!(e.data instanceof Vec2 v)) return;
 
-                        backColor = hitColor = trailColor = Pal.glassAmmoBack;
-                        frontColor = Pal.glassAmmoFront;
-                        despawnEffect = Fx.hitBulletColor;
+                            color(ExoPal.voltriumFront, ExoPal.voltriumBack, e.fin());
+                            stroke(e.fout() * 0.9f + 0.6f);
+
+                            Fx.rand.setSeed(e.id);
+                            for(int i = 0; i < 7; i++){
+                                Fx.v.trns(e.rotation, Fx.rand.random(8f, v.dst(e.x, e.y) - 8f));
+                                Lines.lineAngleCenter(e.x + Fx.v.x, e.y + Fx.v.y, e.rotation + e.finpow(), e.foutpowdown() * 20f * Fx.rand.random(0.5f, 1f) + 0.3f);
+                            }
+
+                            e.scaled(14f, b -> {
+                                stroke(b.fout() * 8.5f);
+                                color(ExoPal.voltriumFront, ExoPal.voltriumBack, e.fin());
+                                Lines.line(e.x, e.y, v.x, v.y);
+                            });
+                        });
                     }}
+
             );
-            shootY = 22.5f;
+            shootY = 0f;
             recoils = 3;
+            shoot = new ShootMulti(
+                new ShootPattern() {{
+                    shotDelay = 3;
+                    shots = 3;
+                }},
+                new ShootBarrel() {{
+                    barrels = new float[]{
+                            13f, 27.5f, 0f,
+                            0f, 22.5f, 0f,
+                            13f, 27.5f, 0f,
+                    };
+                }}
+
+            );
             drawer = new DrawTurret(){{
                 parts.addAll(
                         new RegionPart("-barrel-side"){{
@@ -1371,10 +1429,10 @@ public class ExoBlocks{
             reload = 200f;
             range = 200f;
             size = 8;
-            recoil = 2.5f;
+            recoil = 3.5f;
             rotateSpeed = 3f;
-            inaccuracy = 2f;
-            shootCone = 10f;
+            shootCone = 25f;
+            ammoUseEffect = ExoFx.casingLarge;
             shootSound = Sounds.shootConquer;
             coolant = consumeCoolant(1f);
             scaledHealth = 145;
