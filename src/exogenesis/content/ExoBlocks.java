@@ -1332,7 +1332,7 @@ public class ExoBlocks{
                     @Override
                     public void update(Bullet b){
                         super.update(b);
-                        if(Mathf.chance(0.3f)){
+                        if(Mathf.chance(0.8f)){
                             ExoFx.decayEffect.at(b, b.rotation() + 180f);
                         }
                     }
@@ -1348,12 +1348,12 @@ public class ExoBlocks{
         dread = new ItemTurret("dread"){{
             requirements(Category.turret, with(ExoItems.osmium, 345, Items.graphite, 400, Items.surgeAlloy, 350, ExoItems.voltriumAlloy, 175, Items.thorium, 250));
             ammo(
-                    ExoItems.voltriumAlloy, new ExoRailBulletType(){{
+                    ExoItems.voltriumAlloy, new RailBulletType(){{
                         length = 330f;
-                        addDamageMultiplier(
-                                energy, 0.5f,
-                                kinetic, 0.5f
-                        );
+//                        addDamageMultiplier(
+//                                energy, 0.5f,
+//                                kinetic, 0.5f
+//                        );
                         damage = 1000f;
                         hitColor = ExoPal.voltriumBack;
                         hitEffect = ExoFx.ColorRailHit;
@@ -1398,6 +1398,7 @@ public class ExoBlocks{
                                 13f, 27.5f, 0f,
                         };
                         shots = 3;
+                        shotDelay = 5;
                     }}
             );
             drawer = new DrawTurret(){{
