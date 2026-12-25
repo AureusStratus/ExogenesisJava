@@ -761,7 +761,7 @@ public class ExoBlocks{
 
         javelin = new PowerTurret("javelin"){{
             requirements(Category.turret, with(Items.copper, 1200, Items.lead, 350, Items.graphite, 300, Items.surgeAlloy, 325, Items.silicon, 325));
-            range = 225f;
+            range = 235f;
             shoot.firstShotDelay = 40f;
             recoil = 0f;
             reload = 180f;
@@ -823,14 +823,14 @@ public class ExoBlocks{
                 lifetime = 16f;
                 drawSize = 400f;
                 collidesAir = false;
-                length = 230f;
+                length = 240f;
                 ammoMultiplier = 1f;
                 pierceCap = 4;
             }};
         }};
         longinus = new PowerTurret("longinus"){{
             requirements(Category.turret, with(Items.copper, 1200, Items.lead, 350, Items.graphite, 300, Items.surgeAlloy, 325, Items.silicon, 325));
-            range = 325f;
+            range = 185f;
             recoil = 0f;
             reload = 320f;
             rotateSpeed = 0.8f;
@@ -838,7 +838,7 @@ public class ExoBlocks{
             shootEffect = new MultiEffect(ExoShootFx.HaborymShootColor,
                     new WrapEffect() {{
                         effect = ExoFx.hitEmpColorSpark;
-                        color = Pal.lancerLaser;
+                        color = ExoPal.empyreanIndigo;
                     }}
             );
             smokeEffect = Fx.none;
@@ -865,7 +865,7 @@ public class ExoBlocks{
 
             shootType = new AcceleratingLaserBulletType(200f) {{
                 lifetime = 80f;
-                maxLength = 340f;
+                maxLength = range + 20;
                 laserSpeed = 85f;
                 pierceArmor = true;
                 collidesAir = false;
@@ -1234,6 +1234,23 @@ public class ExoBlocks{
             rotateSpeed = 5f;;
             shootSound = ExoSounds.energyShoot2;
             chargeSound = Sounds.chargeVela;
+            shootEffect = new MultiEffect(
+                    new Effect(10, e -> {
+                        color(ExoPal.cronusRedlight, ExoPal.cronusRed, e.fin());
+                        float w = 1.2f + 7 * e.fout();
+
+                        Drawf.tri(e.x, e.y, w, 45f * e.fout(), e.rotation);
+                        color(ExoPal.cronusRedlight, ExoPal.cronusRed, e.fin());
+
+                        for(int i : Mathf.signs){
+                            Drawf.tri(e.x, e.y, w * 0.9f, 18f * e.fout(), e.rotation + i * 90f);
+                        }
+
+                        Drawf.tri(e.x, e.y, w, 4f * e.fout(), e.rotation + 180f);
+                    }),
+                    Fx.shootBigColor,
+                    ExoFx.hitEmpColorSpark
+            );
             envEnabled |= Env.space;
             moveWhileCharging = false;
             accurateDelay = false;
@@ -1264,24 +1281,7 @@ public class ExoBlocks{
             shootType = new DecayBulletType(3.5f, 424f){{
                 drag = 0.006f;
                 lifetime = 88f;
-                shootEffect = new MultiEffect(
-                        new Effect(10, e -> {
-                            color(ExoPal.cronusRedlight, ExoPal.cronusRed, e.fin());
-                            float w = 1.2f + 7 * e.fout();
 
-                            Drawf.tri(e.x, e.y, w, 45f * e.fout(), e.rotation);
-                            color(ExoPal.cronusRedlight, ExoPal.cronusRed, e.fin());
-
-                            for(int i : Mathf.signs){
-                                Drawf.tri(e.x, e.y, w * 0.9f, 18f * e.fout(), e.rotation + i * 90f);
-                            }
-
-                            Drawf.tri(e.x, e.y, w, 4f * e.fout(), e.rotation + 180f);
-                        }),
-                        Fx.shootBigColor,
-                        ExoFx.hitEmpColorSpark,
-                        ExoShootFx.colorSparkShootSmall
-                );
                 chargeEffect = new MultiEffect(ExoChargeFx.superCriticalCharge, ExoChargeFx.superCriticalChargeBegin);
                 addDamageMultiplier(
                         thermal, 0.8f,
@@ -1305,8 +1305,8 @@ public class ExoBlocks{
                 decayBullet = new ExoBasicBulletType(4.8f, 84f){{
                         drag = 0.04f;
                         lifetime = 18f;
-                        weaveMag = 1;
-                        weaveScale = 2;
+                        weaveMag = 2;
+                        weaveScale = 3;
                         addDamageMultiplier(
                                 thermal, 0.8f,
                                 energy, 0.2f
@@ -1394,18 +1394,17 @@ public class ExoBlocks{
             shootY = 0f;
             recoils = 3;
             shoot = new ShootMulti(
-                new ShootPattern() {{
-                    shotDelay = 3;
-                    shots = 3;
-                }},
-                new ShootBarrel() {{
-                    barrels = new float[]{
-                            13f, 27.5f, 0f,
-                            0f, 22.5f, 0f,
-                            13f, 27.5f, 0f,
-                    };
-                }}
-
+                    new ShootBarrel() {{
+                        barrels = new float[]{
+                                13f, 27.5f, 0f,
+                                0f, 22.5f, 0f,
+                                13f, 27.5f, 0f,
+                        };
+                    }},
+                    new ShootPattern() {{
+                        shotDelay = 3;
+                        shots = 3;
+                    }}
             );
             drawer = new DrawTurret(){{
                 parts.addAll(
