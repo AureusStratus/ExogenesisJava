@@ -1356,16 +1356,13 @@ public class ExoBlocks{
             requirements(Category.turret, with(ExoItems.osmium, 345, Items.graphite, 400, Items.surgeAlloy, 350, ExoItems.voltriumAlloy, 175, Items.thorium, 250));
             shootY = 0f;
             recoils = 3;
-            shoot = new ShootMulti(
-                    new ShootBarrel() {{
-                        shots = 1;
-                        barrels = new float[]{
-                                13f, 27.5f, 0f,
-                                0f, 22.5f, 0f,
-                                13f, 27.5f, 0f,
-                        };
-                    }}
-            );
+            shoot = new ShootBarrel() {{
+                barrels = new float[]{
+                        13f, 27.5f, 0f,
+                        0f, 22.5f, 0f,
+                        13f, 27.5f, 0f,
+                };
+            }};
             drawer = new DrawTurret(){{
                 parts.addAll(
                         new RegionPart("-barrel-side"){{
@@ -1388,8 +1385,9 @@ public class ExoBlocks{
             reload = 200f;
             maxAmmo = 40;
             ammoPerShot = 5;
-            float brange = range = 600f;
+            float brange = range = 200f;
             minRange = 150;
+            drawMinRange = true;
             size = 8;
             recoil = 3.5f;
             rotateSpeed = 3f;
