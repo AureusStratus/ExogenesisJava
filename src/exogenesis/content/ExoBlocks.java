@@ -30,6 +30,7 @@ import mindustry.gen.*;
 import mindustry.graphics.*;
 import mindustry.world.*;
 import mindustry.world.blocks.defense.turrets.*;
+import mindustry.world.blocks.power.SolarGenerator;
 import mindustry.world.blocks.production.BurstDrill;
 import mindustry.world.blocks.production.GenericCrafter;
 import mindustry.world.blocks.units.*;
@@ -232,6 +233,13 @@ public class ExoBlocks{
             consumeLiquid(Liquids.water, 4f / 60f);
             consumeLiquid(Liquids.cryofluid, 0.75f / 60f).boost();
         }};
+
+        solarFarm = new SolarGenerator("solar-farm"){{
+            requirements(Category.power, with(Items.lead, 100, Items.titanium, 40, Items.silicon, 50));
+            size = 8;
+            powerProduction = 0.48f;
+        }};
+
 
         testShooter = new PowerShootTypeTurret("sus-turret"){{
             requirements(Category.turret, with(Items.copper, 100, Items.silicon, 100, Items.graphite, 60));
@@ -1386,7 +1394,6 @@ public class ExoBlocks{
                             });
                         });
                     }}
-
             );
             shootY = 0f;
             recoils = 3;
@@ -1397,8 +1404,6 @@ public class ExoBlocks{
                                 0f, 22.5f, 0f,
                                 13f, 27.5f, 0f,
                         };
-                        shots = 3;
-                        shotDelay = 5;
                     }}
             );
             drawer = new DrawTurret(){{
