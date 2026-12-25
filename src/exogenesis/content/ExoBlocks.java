@@ -1357,8 +1357,9 @@ public class ExoBlocks{
             shootY = 0f;
             recoils = 3;
             shoot = new ShootBarrel() {{
+                shots = 3;
                 barrels = new float[]{
-                        13f, 27.5f, 0f,
+                        -13f, 27.5f, 0f,
                         0f, 22.5f, 0f,
                         13f, 27.5f, 0f,
                 };
@@ -1385,7 +1386,7 @@ public class ExoBlocks{
             reload = 200f;
             maxAmmo = 40;
             ammoPerShot = 5;
-            float brange = range = 200f;
+            float brange = range = 300f;
             minRange = 150;
             drawMinRange = true;
             size = 8;
