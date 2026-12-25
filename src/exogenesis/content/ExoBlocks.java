@@ -407,7 +407,6 @@ public class ExoBlocks{
             researchCost = with(Items.copper, 1000, Items.silicon, 400, Items.graphite, 500);
         }};
 
-
         omegaPad = new UnitCargoLoader("omega-pad"){{
             requirements(Category.effect, with(Items.silicon, 100, Items.copper, 100, Items.graphite, 50));
             unitType = ExoVanillaUnitTypes.legionMech;
