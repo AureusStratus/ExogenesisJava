@@ -371,7 +371,7 @@ public class ExoVanillaUnitTypes {
                                 stroke(e.fout() * 2f);
                                 Lines.circle(e.x, e.y, rad);
 
-                                int points = 4;
+                                int points = 2;
                                 float offset = Mathf.randomSeed(e.id, 360f);
                                 for (int i = 0; i < points; i++) {
                                     float angle = i * 360f / points + offset;

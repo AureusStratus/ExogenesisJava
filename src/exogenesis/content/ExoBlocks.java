@@ -552,7 +552,7 @@ public class ExoBlocks{
                     }}
             );
             recoil = 1f;
-            reload = 80f;
+            reload = 100f;
             range = 280;
             shootCone = 15f;
             ammoPerShot = 5;
@@ -670,7 +670,7 @@ public class ExoBlocks{
                 shrinkX = shrinkY = 0;
                 shieldDamageMultiplier = 1.25f;
                 lifetime = 20.1f;
-                hitEffect = despawnEffect = new MultiEffect(Fx.colorSparkBig);
+                hitEffect = despawnEffect = new MultiEffect(Fx.circleColorSpark);
             }};
         }};
         comet = new PowerTurret("comet"){{
@@ -864,7 +864,7 @@ public class ExoBlocks{
 
             shootType = new AcceleratingLaserBulletType(200f) {{
                 lifetime = 80f;
-                maxLength = range + 20;
+                maxLength = 205;
                 laserSpeed = 85f;
                 pierceArmor = true;
                 collidesAir = false;
@@ -896,7 +896,7 @@ public class ExoBlocks{
             targetAir = false;
             moveWhileCharging = false;
             accurateDelay = false;
-            shootSound = Sounds.shootSpectre;
+            shootSound = Sounds.shootPulsar;
             coolant = consumeCoolant(1f);
             shoot = new ShootPattern(){{
                 shots = 3;
@@ -1322,7 +1322,6 @@ public class ExoBlocks{
                         frontColor = ExoPal.cronusRedlight;
                         hittable = false;
                     }
-
                     @Override
                     public void draw(Bullet b){
                         Draw.color(backColor);
@@ -1330,7 +1329,6 @@ public class ExoBlocks{
                         Draw.color(frontColor);
                         Fill.circle(b.x, b.y, 1.75f + (b.fout() * 2.75f));
                     }
-
                     @Override
                     public void update(Bullet b){
                         super.update(b);
@@ -1351,7 +1349,7 @@ public class ExoBlocks{
             requirements(Category.turret, with(ExoItems.osmium, 345, Items.graphite, 400, Items.surgeAlloy, 350, ExoItems.voltriumAlloy, 175, Items.thorium, 250));
             ammo(
                     ExoItems.voltriumAlloy, new ExoRailBulletType(){{
-                        length = 160f;
+                        length = 330f;
                         addDamageMultiplier(
                                 energy, 0.5f,
                                 kinetic, 0.5f
@@ -1399,10 +1397,8 @@ public class ExoBlocks{
                                 0f, 22.5f, 0f,
                                 13f, 27.5f, 0f,
                         };
-                    }},
-                    new ShootPattern() {{
-                        shotDelay = 3;
                         shots = 3;
+                        shotDelay = 6;
                     }}
             );
             drawer = new DrawTurret(){{
@@ -1425,7 +1421,7 @@ public class ExoBlocks{
             shootWarmupSpeed = 0.095f;
             minWarmup = 0.85f;
             reload = 200f;
-            range = 200f;
+            range = 300f;
             size = 8;
             recoil = 3.5f;
             rotateSpeed = 3f;
