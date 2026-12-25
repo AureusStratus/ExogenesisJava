@@ -237,9 +237,8 @@ public class ExoBlocks{
         solarFarm = new SolarGenerator("solar-farm"){{
             requirements(Category.power, with(Items.lead, 100, Items.titanium, 40, Items.silicon, 50));
             size = 8;
-            powerProduction = 0.48f;
+            powerProduction = 6.4f;
         }};
-
 
         testShooter = new PowerShootTypeTurret("sus-turret"){{
             requirements(Category.turret, with(Items.copper, 100, Items.silicon, 100, Items.graphite, 60));
@@ -1355,9 +1354,53 @@ public class ExoBlocks{
         }};
         dread = new ItemTurret("dread"){{
             requirements(Category.turret, with(ExoItems.osmium, 345, Items.graphite, 400, Items.surgeAlloy, 350, ExoItems.voltriumAlloy, 175, Items.thorium, 250));
+            shootY = 0f;
+            recoils = 3;
+            shoot = new ShootMulti(
+                    new ShootBarrel() {{
+                        shots = 1;
+                        barrels = new float[]{
+                                13f, 27.5f, 0f,
+                                0f, 22.5f, 0f,
+                                13f, 27.5f, 0f,
+                        };
+                    }}
+            );
+            drawer = new DrawTurret(){{
+                parts.addAll(
+                        new RegionPart("-barrel-side"){{
+                            progress = PartProgress.warmup.delay(0.15f);
+                            moves.add(new PartMove(PartProgress.recoil, 0f, -5f, 0f));
+                            moveX = 4.5f;
+                            under = true;
+                            mirror = true;
+                        }},
+                        new RegionPart("-barrel-top"){{
+                            progress = PartProgress.warmup;
+                            moves.add(new PartMove(PartProgress.recoil, 0f, -4f, 0f));
+                            moveY = -4.5f;
+                            mirror = false;
+                        }}
+                );
+            }};
+            shootWarmupSpeed = 0.095f;
+            minWarmup = 0.85f;
+            reload = 200f;
+            maxAmmo = 40;
+            ammoPerShot = 5;
+            float brange = range = 600f;
+            minRange = 150;
+            size = 8;
+            recoil = 3.5f;
+            rotateSpeed = 3f;
+            shootCone = 25f;
+            ammoUseEffect = ExoFx.casingLarge;
+            shootSound = Sounds.shootForeshadow;
+            coolant = consumeCoolant(1f);
+            scaledHealth = 145;
             ammo(
                     ExoItems.voltriumAlloy, new RailBulletType(){{
-                        length = 330f;
+                        length = brange;
 //                        addDamageMultiplier(
 //                                energy, 0.5f,
 //                                kinetic, 0.5f
@@ -1395,46 +1438,6 @@ public class ExoBlocks{
                         });
                     }}
             );
-            shootY = 0f;
-            recoils = 3;
-            shoot = new ShootMulti(
-                    new ShootBarrel() {{
-                        barrels = new float[]{
-                                13f, 27.5f, 0f,
-                                0f, 22.5f, 0f,
-                                13f, 27.5f, 0f,
-                        };
-                    }}
-            );
-            drawer = new DrawTurret(){{
-                parts.addAll(
-                        new RegionPart("-barrel-side"){{
-                            progress = PartProgress.warmup.delay(0.15f);
-                            moves.add(new PartMove(PartProgress.recoil, 0f, -5f, 0f));
-                            moveX = 4.5f;
-                            under = true;
-                            mirror = true;
-                        }},
-                        new RegionPart("-barrel-top"){{
-                            progress = PartProgress.warmup;
-                            moves.add(new PartMove(PartProgress.recoil, 0f, -4f, 0f));
-                            moveY = -4.5f;
-                            mirror = false;
-                        }}
-                );
-            }};
-            shootWarmupSpeed = 0.095f;
-            minWarmup = 0.85f;
-            reload = 200f;
-            range = 300f;
-            size = 8;
-            recoil = 3.5f;
-            rotateSpeed = 3f;
-            shootCone = 25f;
-            ammoUseEffect = ExoFx.casingLarge;
-            shootSound = Sounds.shootForeshadow;
-            coolant = consumeCoolant(1f);
-            scaledHealth = 145;
         }};
         projectJupiter = new ItemTurret("project-jupiter"){{
             requirements(Category.turret, with(ExoItems.osmium, 345, Items.graphite, 400, Items.surgeAlloy, 350, ExoItems.voltriumAlloy, 175, Items.thorium, 250));
