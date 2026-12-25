@@ -1296,7 +1296,7 @@ public class ExoBlocks{
                 maxInterval = 3.75f;
                 shootEffect = smokeEffect = Fx.none;
                 hitEffect = Fx.colorSparkBig;
-                despawnEffect = ExoHitFx.lightHitLarge;
+                despawnEffect = new MultiEffect(ExoHitFx.lightHitLarge, ExoFx.hitEmpColorSpark, Fx.flakExplosion);
                 frontColor = ExoPal.cronusRedlight;
                 decayEffect = ExoFx.decayEffectLong;
                 height = 18f;
@@ -1332,7 +1332,7 @@ public class ExoBlocks{
                     @Override
                     public void update(Bullet b){
                         super.update(b);
-                        if(Mathf.chance(0.8f)){
+                        if(Mathf.chance(0.3f)){
                             ExoFx.decayEffect.at(b, b.rotation() + 180f);
                         }
                     }
@@ -1365,7 +1365,7 @@ public class ExoBlocks{
                         smokeEffect = Fx.colorSpark;
                         endEffect = new Effect(14f, e -> {
                             color(ExoPal.voltriumFront, ExoPal.voltriumBack, e.fin());
-                            Drawf.tri(e.x, e.y, e.fout() * 8.5f, 10f, e.rotation);
+                            Drawf.tri(e.x, e.y, e.fout() * 7.5f, 10f, e.rotation);
                         });
                         lineEffect = new Effect(20f, e -> {
                             if(!(e.data instanceof Vec2 v)) return;
@@ -1380,7 +1380,7 @@ public class ExoBlocks{
                             }
 
                             e.scaled(14f, b -> {
-                                stroke(b.fout() * 8.5f);
+                                stroke(b.fout() * 7.5f);
                                 color(ExoPal.voltriumFront, ExoPal.voltriumBack, e.fin());
                                 Lines.line(e.x, e.y, v.x, v.y);
                             });
@@ -1398,7 +1398,6 @@ public class ExoBlocks{
                                 13f, 27.5f, 0f,
                         };
                         shots = 3;
-                        shotDelay = 6;
                     }}
             );
             drawer = new DrawTurret(){{
@@ -1427,7 +1426,7 @@ public class ExoBlocks{
             rotateSpeed = 3f;
             shootCone = 25f;
             ammoUseEffect = ExoFx.casingLarge;
-            shootSound = Sounds.shootConquer;
+            shootSound = Sounds.shootForeshadow;
             coolant = consumeCoolant(1f);
             scaledHealth = 145;
         }};

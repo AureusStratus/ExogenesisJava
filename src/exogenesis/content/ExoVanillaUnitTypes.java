@@ -376,7 +376,7 @@ public class ExoVanillaUnitTypes {
                                 for (int i = 0; i < points; i++) {
                                     float angle = i * 360f / points + offset;
                                     //for(int s : Mathf.zeroOne){
-                                    Drawf.tri(e.x + Angles.trnsx(angle, rad), e.y + Angles.trnsy(angle, rad), 6f, 50f * e.fout(), angle/* + s*180f*/);
+                                    Drawf.tri(e.x + Angles.trnsx(angle, rad), e.y + Angles.trnsy(angle, rad), 3f, 10f * e.fout(), angle/* + s*180f*/);
                                     // }
                                     }
 
