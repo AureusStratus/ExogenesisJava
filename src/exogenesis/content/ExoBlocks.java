@@ -1358,7 +1358,6 @@ public class ExoBlocks{
             recoils = 3;
             shoot = new ShootMulti(
                     new ShootBarrel() {{
-                        shots = 1;
                         barrels = new float[]{
                                 13f, 27.5f, 0f,
                                 0f, 22.5f, 0f,
@@ -1406,6 +1405,7 @@ public class ExoBlocks{
 //                                kinetic, 0.5f
 //                        );
                         damage = 1000f;
+                        pointEffectSpace = 30f;
                         hitColor = ExoPal.voltriumBack;
                         hitEffect = ExoFx.ColorRailHit;
                         shootEffect = new MultiEffect(
