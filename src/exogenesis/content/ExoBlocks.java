@@ -913,7 +913,7 @@ public class ExoBlocks{
 
             consumePower(18f);
 
-            shootType = new RicochetBulletType(5f, 185) {{
+            shootType = new RicochetBulletType(5f, 135) {{
                 chargeEffect = new MultiEffect(ExoChargeFx.energyLaserCharge, ExoChargeFx.energyLaserChargeBegin);
                 backColor = lightningColor = hitColor = trailColor = Pal.lancerLaser;
                 sprite = "large-orb";
@@ -923,10 +923,6 @@ public class ExoBlocks{
                 );
                 maxJumps = 2;
                 jumpRange = 90;
-                lightning = 5;
-                lightningLength = 5;
-                lightningLengthRand = 7;
-                lightningDamage = 10;
                 buildingDamageMultiplier = 0.25f;
                 status = StatusEffects.shocked;
                 statusDuration = 50;
@@ -1292,12 +1288,13 @@ public class ExoBlocks{
                 addDamageMultiplier(
                         thermal, 0.8f,
                         energy, 0.2f
-
                 );
                 backRadius = 10f;
                 frontRadius = 6.75f;
                 sprite = "circle-bullet";
-                hittable = absorbable = collides = false;
+                scaleLife = true;
+                hittable = absorbable = false;
+                collides = true;
                 backColor = trailColor = hitColor = lightColor = ExoPal.cronusRed;
                 minInterval = 1.75f;
                 maxInterval = 3.75f;
@@ -1314,6 +1311,9 @@ public class ExoBlocks{
                         lifetime = 18f;
                         weaveMag = 2f;
                         weaveScale = 3;
+                        homingPower = 0.01f;
+                        homingRange = 100;
+                        homingDelay = 5;
                         addDamageMultiplier(
                                 thermal, 0.8f,
                                 energy, 0.2f
@@ -1416,8 +1416,9 @@ public class ExoBlocks{
                         new RegionPart("-wing"){{
                             progress = PartProgress.warmup;
                             moves.add(new PartMove(PartProgress.recoil, 0f, -3f, 0f));
+                            moves.add(new PartMove(PartProgress.warmup.delay(0.15f), 0f, 0f, 2.5f));
                             moveX = -2.5f;
-                            moveY = 2;
+                            moveY = -1;
                             under = true;
                             mirror = true;
                         }}
@@ -1446,7 +1447,8 @@ public class ExoBlocks{
 //                                energy, 0.5f,
 //                                kinetic, 0.5f
 //                        );
-                        damage = 1000f;
+                        damage = 4500f;
+                        pierceDamageFactor = 1f;
                         pointEffectSpace = 30f;
                         hitColor = ExoPal.voltriumBack;
                         hitEffect = ExoFx.ColorRailHit;
