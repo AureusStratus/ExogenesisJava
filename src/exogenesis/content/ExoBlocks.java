@@ -1301,6 +1301,7 @@ public class ExoBlocks{
                 backColor = trailColor = hitColor = lightColor = ExoPal.cronusRed;
                 minInterval = 1.75f;
                 maxInterval = 3.75f;
+                despawnSound = Sounds.explosionQuad;
                 shootEffect = smokeEffect = Fx.none;
                 hitEffect = Fx.colorSparkBig;
                 despawnEffect = new MultiEffect(ExoHitFx.lightHitLarge, ExoFx.hitEmpColorSpark, Fx.flakExplosion);
@@ -1381,8 +1382,8 @@ public class ExoBlocks{
                 fragBullets = 12;
                 fragVelocityMin = 0.75f;
                 fragVelocityMax = 1.25f;
-                fragLifeMin = 1.2f;
-                fragLifeMax = 1.3f;
+                fragLifeMin = 1f;
+                fragLifeMax = 1.5f;
             }};
         }};
         dread = new ItemTurret("dread"){{
@@ -1412,7 +1413,7 @@ public class ExoBlocks{
                             moveY = -4.5f;
                             mirror = false;
                         }},
-                        new RegionPart("-barrel-wing"){{
+                        new RegionPart("-wing"){{
                             progress = PartProgress.warmup;
                             moves.add(new PartMove(PartProgress.recoil, 0f, -3f, 0f));
                             moveX = -2.5f;
@@ -1427,7 +1428,7 @@ public class ExoBlocks{
             reload = 200f;
             maxAmmo = 40;
             ammoPerShot = 5;
-            float brange = range = 400f;
+            float brange = range = 500f;
             minRange = 150;
             drawMinRange = true;
             size = 8;
@@ -1489,59 +1490,25 @@ public class ExoBlocks{
                         );
                         collidesTiles = false;
                         sprite = "exogenesis-gauss-bullet";
-                        width = 25;
+                        width = 15;
                         height = 30;
                         ammoPerShot = 5;
-                        reloadMultiplier = 8;
-                        shootEffect = new MultiEffect(ExoFx.polarisShoot, new Effect(7, e -> {
-                            color(e.color);
-                            float w = 1.2f + 4 * e.fout();
+                        shootEffect = new MultiEffect(
+                                new Effect(7, e -> {
+                                    color(e.color);
+                                    float w = 1.2f + 4 * e.fout();
 
-                            for(int i : Mathf.signs){
-                                Drawf.tri(e.x, e.y, w * 1.3f, 18f * e.fout(), e.rotation + i * 90f);
-                            }
+                                    for(int i : Mathf.signs){
+                                        Drawf.tri(e.x, e.y, w * 1.3f, 18f * e.fout(), e.rotation + i * 90f);
+                                    }
 
-                            Drawf.tri(e.x, e.y, w, 4f * e.fout(), e.rotation + 180f);
-                        }));
-                        smokeEffect = new Effect(30,e->{
-                            Draw.z(Layer.effect);
-                            Draw.color(e.color,e.fout());
-                            Tmp.v1.trns(e.rotation, e.fin()*20f);
-                            Lines.ellipse(Tmp.v1.x + e.x, Tmp.v1.y + e.y , 1.1f*e.fin()+0.1f, 16,27, e.rotation);
-                            Lines.stroke(4f*e.fout());
-                        });
+                                    Drawf.tri(e.x, e.y, w, 4f * e.fout(), e.rotation + 180f);
+                                })
+                        );
                         hitEffect = Fx.flakExplosionBig;
-                        fragLifeMin = 0.8f;
-                        fragBullets = 23;
-                        fragRandomSpread = 35f;
-                        fragVelocityMin = 0.7f;
-                        fragBullet = new ExoBasicBulletType(9f, 12){{
-                            addDamageMultiplier(
-                                    kinetic, 1f
-                            );
-
-                            width = 5f;
-                            height = 12f;
-                            shrinkY = 1f;
-                            trailWidth = 2;
-                            trailLength = 10;
-                            fragBullets = 4;
-                            collidesTiles = false;
-                            backColor = hitColor = trailColor = Pal.bulletYellowBack;
-                            frontColor = Pal.bulletYellow;
-                            mixColorFrom = new Color(1f, 1f, 1f, 0f);
-                            mixColorTo = new Color(1f, 1f, 1f, 0f);
-                            lifetime = 20f;
-                            despawnEffect = Fx.none;
-                        }};
-                        trailWidth = 2;
-                        trailLength = 10;
-                        fragBullets = 4;
                         collidesGround = true;
                         backColor = hitColor = trailColor = Pal.bulletYellowBack;
                         frontColor = Pal.bulletYellow;
-                        mixColorFrom = new Color(1f, 1f, 1f, 0f);
-                        mixColorTo = new Color(1f, 1f, 1f, 0f);
                         despawnEffect = Fx.hitBulletColor;
                     }},
                     Items.titanium, new ExoBasicBulletType(16f, 600){{
@@ -1665,15 +1632,16 @@ public class ExoBlocks{
                     }}
             );
             shootY = -13.75f;
-            ammoPerShot = 20;
+            ammoPerShot = 5;
             cooldownTime = 300;
             targetBlocks = false;
             ammoUseEffect = ExoFx.casingLarge;
+            shoot.shotDelay = 4;
+            shoot.shots = 3;
             shootWarmupSpeed = 0.095f;
             minWarmup = 0.85f;
-            reload = 200f;
-            range = 800f;
-            minRange = 200;
+            reload = 250f;
+            range = 400f;
             drawMinRange = true;
             size = 8;
             recoil = 9.5f;

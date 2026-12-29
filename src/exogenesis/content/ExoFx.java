@@ -304,7 +304,7 @@ public class ExoFx{
                 circle(e.x, e.y, e.rotation * e.finpow());
             }),
             decayEffect = new Effect(24f, e -> {
-                color(ExoPal.cronusRed, ExoPal.cronusRedlight, e.fin());
+                color(ExoPal.cronusRedlight, ExoPal.cronusRed, e.fin());
                 stroke(1.25f);
                 lineAngle(e.x, e.y, e.rotation, e.fout() * 4f);
             }),
