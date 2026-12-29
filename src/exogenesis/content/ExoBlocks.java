@@ -1311,7 +1311,7 @@ public class ExoBlocks{
                 decayBullet = new ExoBasicBulletType(4.8f, 84f){{
                         drag = 0.04f;
                         lifetime = 18f;
-                        weaveMag = 2;
+                        weaveMag = 2f;
                         weaveScale = 3;
                         addDamageMultiplier(
                                 thermal, 0.8f,
@@ -1320,9 +1320,8 @@ public class ExoBlocks{
                         );
                         sprite = "circle-bullet";
                         pierce = true;
-                        pierceCap = 3;
-                        height = 11f;
-                        width = 10f;
+                        pierceCap = 1;
+                        height = width = 11f;
                         backColor = trailColor = hitColor = lightColor = ExoPal.cronusRed;
                         hitEffect = Fx.hitLancer;
                         despawnEffect = ExoHitFx.decayHitEffect;
@@ -1344,7 +1343,41 @@ public class ExoBlocks{
                         }
                     }
                 };
-                fragBullet = decayBullet;
+                fragBullet = new ExoBasicBulletType(4.8f, 84f){{
+                    drag = 0.04f;
+                    lifetime = 18f;
+                    weaveMag = 3.5f;
+                    weaveScale = 3;
+                    addDamageMultiplier(
+                            thermal, 0.8f,
+                            energy, 0.2f
+
+                    );
+                    sprite = "circle-bullet";
+                    pierce = true;
+                    pierceCap = 1;
+                    height = width = 11f;
+                    backColor = trailColor = hitColor = lightColor = ExoPal.cronusRed;
+                    hitEffect = Fx.hitLancer;
+                    despawnEffect = ExoHitFx.decayHitEffect;
+                    frontColor = ExoPal.cronusRedlight;
+                    hittable = false;
+                }
+                    @Override
+                    public void draw(Bullet b){
+                        Draw.color(backColor);
+                        Fill.circle(b.x, b.y, 2.5f + (b.fout() * 3f));
+                        Draw.color(frontColor);
+                        Fill.circle(b.x, b.y, 1.75f + (b.fout() * 2.75f));
+                    }
+                    @Override
+                    public void update(Bullet b){
+                        super.update(b);
+                        if(Mathf.chance(0.8f)){
+                            ExoFx.decayEffect.at(b, b.rotation() + 180f);
+                        }
+                    }
+                };
                 fragBullets = 12;
                 fragVelocityMin = 0.75f;
                 fragVelocityMax = 1.25f;
