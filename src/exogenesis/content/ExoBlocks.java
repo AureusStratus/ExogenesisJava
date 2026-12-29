@@ -1378,6 +1378,14 @@ public class ExoBlocks{
                             moves.add(new PartMove(PartProgress.recoil, 0f, -4f, 0f));
                             moveY = -4.5f;
                             mirror = false;
+                        }},
+                        new RegionPart("-barrel-wing"){{
+                            progress = PartProgress.warmup;
+                            moves.add(new PartMove(PartProgress.recoil, 0f, -3f, 0f));
+                            moveX = -2.5f;
+                            moveY = 2;
+                            under = true;
+                            mirror = true;
                         }}
                 );
             }};
@@ -1386,7 +1394,7 @@ public class ExoBlocks{
             reload = 200f;
             maxAmmo = 40;
             ammoPerShot = 5;
-            float brange = range = 300f;
+            float brange = range = 400f;
             minRange = 150;
             drawMinRange = true;
             size = 8;
